@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="google-site-verification" content="d2VHVhD8WcJymRVTHhdM_tB-waglahluzVOBrK5s0to" />
 
-    <title>Navjot Singh | Software Engineer</title>
+    <title>Navjot Singh | Software Developer &amp; Data Analyst</title>
     <meta
       name="description"
-      content="Navjot Singh is a Computing Science student at Simon Fraser University who builds full-stack software, from an enterprise inventory platform at Skytec Supply to HyperSpace, a StormHacks 2026 prize winner."
+      content="Navjot Singh, incoming Business Data Analyst at SFU i2I. Explore Skytec Stockroom and HyperSpace, a StormHacks 2026 winner."
     />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
     <meta name="author" content="Navjot Singh" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#08090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#08090b" />
     <link rel="canonical" href="https://nav175.github.io/" />
 
     <!-- PNG first: Safari ignores SVG favicons and PNG-compressed .ico files. The script swaps light/dark. -->
@@ -24,41 +24,31 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <meta property="og:locale" content="en_CA" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Navjot Singh" />
     <meta property="og:url" content="https://nav175.github.io/" />
-    <meta property="og:title" content="Navjot Singh | Software Engineer" />
+    <meta property="og:title" content="Navjot Singh | Software Developer &amp; Data Analyst" />
     <meta
       property="og:description"
-      content="Full-stack software, from schema to screen. Production inventory platform at Skytec Supply, and a StormHacks 2026 prize-winning hyperbolic knowledge map."
+      content="Incoming Business Data Analyst at SFU i2I. Explore my work in inventory systems, hybrid search and data visualization."
     />
     <meta property="og:image" content="https://nav175.github.io/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Navjot Singh, software engineer. I build full-stack software, from schema to screen." />
+    <meta property="og:image:alt" content="Navjot Singh, software developer and data analyst, with the HyperSpace knowledge map." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Navjot Singh | Software Developer &amp; Data Analyst" />
+    <meta name="twitter:description" content="Incoming Business Data Analyst at SFU i2I. Explore HyperSpace, a StormHacks 2026 winner, and Skytec Stockroom." />
+    <meta name="twitter:image" content="https://nav175.github.io/og-image.png" />
+    <meta name="twitter:image:alt" content="Navjot Singh, software developer and data analyst, with the HyperSpace knowledge map." />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Navjot Singh",
-        "url": "https://nav175.github.io/",
-        "jobTitle": "Software Engineer",
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Simon Fraser University" },
-        "sameAs": [
-          "https://github.com/nav175",
-          "https://www.linkedin.com/in/navjot-s",
-          "https://devpost.com/nav175"
-        ]
-      }
-    </script>
-
-    <!-- Apply the stored theme before paint. Default is light; "system" follows the OS. -->
+    <!-- Apply the stored theme before paint. Follow the OS until a theme is selected. -->
     <script>
       (() => {
         const key = 'portfolio-theme'
-        let preference = 'light'
+        let preference = 'system'
         try {
           const stored = localStorage.getItem(key)
           if (stored === 'light' || stored === 'dark' || stored === 'system') preference = stored
@@ -70,6 +60,7 @@
         root.classList.toggle('dark', dark)
         root.style.colorScheme = dark ? 'dark' : 'light'
         root.dataset.theme = preference
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#08090b' : '#f6f7f9'
         const tone = dark ? 'dark' : 'light'
         document.querySelectorAll('link[data-favicon]').forEach((link) => {
           const href = link.getAttribute('href')
@@ -81,16 +72,13 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <main style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; color: #0c0e12; background: #f6f7f9; line-height: 1.6">
-        <h1>Navjot Singh</h1>
-        <p>Computing Science student at Simon Fraser University. I build full-stack software, from schema to screen.</p>
-        <p>
-          <a style="color: #0c0e12" href="https://github.com/nav175">GitHub</a> ·
-          <a style="color: #0c0e12" href="https://www.linkedin.com/in/navjot-s">LinkedIn</a> ·
-          <a style="color: #0c0e12" href="mailto:nsn8@sfu.ca">Email</a> ·
-          <a style="color: #0c0e12" href="assets/pdf/Navjot-Resume.pdf">Resume</a>
-        </p>
-      </main>
+      <style>
+        .theme-stack, .terminal-suggestions, .terminal-bar button, .terminal-body label,
+        .feature > div:last-child, .lab-preview, .site-nav button { display: none !important }
+        .feature { display: block !important }
+        .terminal-body { height: auto !important }
+        .hero-links a:last-child { display: inline-flex !important }
+      </style>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

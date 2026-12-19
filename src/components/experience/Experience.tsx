@@ -1,5 +1,4 @@
 import { profile } from '../../data/profile'
-import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Timeline } from './Timeline'
 
@@ -7,7 +6,7 @@ const facts = [
   { label: 'Studying', value: `BSc Computing Science, ${profile.school}` },
   { label: 'Based in', value: profile.location },
   { label: 'Speaks', value: profile.spokenLanguages.join(', ') },
-  { label: 'Looking for', value: profile.availability.seeking },
+  { label: 'CGPA', value: '3.76 / 4.33' },
 ]
 
 export function Experience() {
@@ -18,9 +17,9 @@ export function Experience() {
           <SectionHeading
             id="experience-title"
             title="Experience"
-            description="I like owning a feature end to end: the schema, the API, and the screen people actually use. Here’s where that’s happened so far."
+            description="I started in campus IT, where I tracked recurring network issues across classrooms. At Skytec I worked with yard staff to keep inventory counts accurate across two systems."
           />
-          <Reveal delay={0.1} className="mt-9">
+          <div className="mt-9">
             <dl className="divide-y divide-line border-y border-line">
               {facts.map((fact) => (
                 <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3.5 text-[14.5px]">
@@ -29,7 +28,7 @@ export function Experience() {
                 </div>
               ))}
             </dl>
-          </Reveal>
+          </div>
         </div>
 
         <Timeline />

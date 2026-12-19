@@ -68,6 +68,8 @@ export function geodesicPath(p: Point, q: Point, radius: number): string {
 
 export interface TopicNode {
   label: string
+  detail?: string
+  href?: string
   children?: TopicNode[]
 }
 
@@ -77,6 +79,8 @@ export interface PlacedNode {
   depth: number
   parent: number
   z: Point
+  detail?: string
+  href?: string
 }
 
 function leafCount(node: TopicNode): number {
@@ -89,17 +93,21 @@ function leafCount(node: TopicNode): number {
  * children out inside a wedge of its own local frame, facing away from its parent,
  * with each child's share of the wedge weighted by the size of its subtree.
  */
-export function layoutTree(root: TopicNode, rootStep = 0.56, childStep = 0.6): PlacedNode[] {
+export function layoutTree(root: TopicNode, rootStep = 0.56, childStep = 0.6, balanced = false): PlacedNode[] {
   const placed: PlacedNode[] = []
 
   const visit = (node: TopicNode, z: Point, parentZ: Point | null, depth: number, parent: number) => {
     const index = placed.length
-    placed.push({ index, label: node.label, depth, parent, z })
+    placed.push({ index, label: node.label, detail: node.detail, href: node.href, depth, parent, z })
 
     const children = node.children ?? []
     if (children.length === 0) return
 
-    const weights = children.map(leafCount)
+    // Compress wide subtrees at the root so neighbouring topics retain room for labels.
+    const weights = children.map(child => {
+      if (balanced) return parentZ ? 1 : 1 + Math.log2(leafCount(child)) * .16
+      return parentZ ? leafCount(child) : Math.sqrt(leafCount(child))
+    })
     const total = weights.reduce((sum, w) => sum + w, 0)
 
     let start: number
@@ -107,7 +115,9 @@ export function layoutTree(root: TopicNode, rootStep = 0.56, childStep = 0.6): P
     if (parentZ) {
       const towardParent = translateToOrigin(parentZ, z)
       const away = Math.atan2(towardParent.y, towardParent.x) + Math.PI
-      span = Math.min(2.4, Math.max(0.9, children.length * 0.62))
+      span = balanced
+        ? Math.min(depth === 1 ? 2.86 : 3.18, children.length * .74)
+        : Math.min(2.4, Math.max(0.9, children.length * 0.62))
       start = away - span / 2
     } else {
       span = Math.PI * 2

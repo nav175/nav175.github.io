@@ -1,3 +1,4 @@
+import { Orbit } from '../hero/Orbit'
 import type { ReactNode } from 'react'
 import { ArrowUp, ArrowUpRight, Check, Copy, FileText, MapPin } from 'lucide-react'
 import { profile } from '../../data/profile'
@@ -5,7 +6,6 @@ import { useCopyToClipboard } from '../../hooks/useCopyToClipboard'
 import { devpostMark, gitHubMark, linkedInMark } from '../../lib/brands'
 import { BrandIcon } from '../ui/BrandIcon'
 import { Monogram } from '../ui/Monogram'
-import { Reveal } from '../ui/Reveal'
 
 const contactLinks: { label: string; href: string; icon: ReactNode }[] = [
   { label: 'GitHub', href: profile.links.github, icon: <BrandIcon mark={gitHubMark} className="size-4" /> },
@@ -50,16 +50,16 @@ export function Footer() {
         className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-80 w-[min(56rem,100%)] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(var(--glow)/0.06),transparent)]"
       />
       <div className="mx-auto max-w-6xl px-5 pt-20 pb-10 sm:px-8 lg:pt-24">
-        <Reveal className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div>
             <h2
               id="contact-title"
               className="text-[2.25rem] leading-[1.05] font-semibold tracking-[-0.04em] text-balance text-mist sm:text-5xl"
             >
-              Have a role or a project in mind?
+              Let’s get in touch.
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-pretty text-fog">
-              I’m looking for software engineering internships and new-grad roles. Email is the fastest way to reach me.
+              Have a role in mind or a question about my work? Email is the best way to reach me.
             </p>
           </div>
 
@@ -86,9 +86,10 @@ export function Footer() {
               ))}
             </ul>
           </div>
-        </Reveal>
+        </div>
 
-        <div className="mt-20 flex flex-col gap-5 border-t border-line pt-6 text-[13px] text-smoke sm:flex-row sm:items-center sm:justify-between">
+        <Orbit horizon />
+        <div className="flex flex-col gap-5 border-t border-line pt-6 text-[13px] text-smoke sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <Monogram />
             <span>

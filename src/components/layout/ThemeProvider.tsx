@@ -3,7 +3,6 @@ import { ThemeContext } from '../../lib/theme-context'
 import {
   applyTheme,
   isThemePreference,
-  nextTheme,
   readStoredTheme,
   THEME_STORAGE_KEY,
   type ResolvedTheme,
@@ -22,7 +21,7 @@ function getSystemSnapshot() {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [preference, setPreferenceState] = useState<ThemePreference>(() =>
-    typeof window === 'undefined' ? 'light' : readStoredTheme(),
+    typeof window === 'undefined' ? 'system' : readStoredTheme(),
   )
   const systemDark = useSyncExternalStore(subscribeSystem, getSystemSnapshot, () => false)
   const resolved: ResolvedTheme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference
@@ -50,13 +49,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyTheme(next)
   }, [])
 
-  const cycle = useCallback(() => {
-    setPreference(nextTheme(preference))
-  }, [preference, setPreference])
-
   const value = useMemo(
-    () => ({ preference, resolved, setPreference, cycle }),
-    [preference, resolved, setPreference, cycle],
+    () => ({ preference, resolved, setPreference }),
+    [preference, resolved, setPreference],
   )
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>

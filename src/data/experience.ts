@@ -15,51 +15,60 @@ export interface TimelineEntry {
 
 export const timeline: TimelineEntry[] = [
   {
+    id: 'i2i',
+    kind: 'work',
+    period: 'Jan – Apr 2027',
+    title: 'Incoming Business Data Analyst',
+    org: 'SFU i2I Research & Innovation Institute',
+    location: 'Burnaby, BC',
+    summary:
+      'During this co-op, I’ll help program teams prepare and validate data for an Airtable CRM rollout, test workflows and document reporting requirements.',
+  },
+  {
     id: 'stormhacks',
     kind: 'award',
     period: 'Oct 2026',
-    title: 'StormHacks 2026 Hackathon Winner',
-    org: 'StormHacks 2026',
+    title: 'StormHacks 2026 winner',
+    org: 'HyperSpace',
     location: 'SFU Burnaby',
     summary:
-      'Built HyperSpace with a team of three over the hackathon weekend and took the win. The event drew 832 participants.',
+      'Our team of three built an interactive map of AI research. I worked on search ranking, cited answers and tools for tracing connections between topics.',
     link: { label: 'Devpost', href: 'https://devpost.com/software/hyperspace' },
   },
   {
     id: 'skytec',
     kind: 'work',
-    period: 'May - Aug 2026',
+    period: 'May – Aug 2026',
     title: 'Software Developer Co-op',
     org: 'Skytec Supply Inc.',
     location: 'Surrey, BC',
     summary:
-      'Built and deployed Skytec Stockroom, the company’s inventory, rental dispatch, and rebar tonnage app for iOS, Android, and the web.',
+      'On a two-person team, I co-built Skytec Stockroom and handled its App Store release. I worked directly with office and yard staff to decide what to build next.',
     highlights: [
-      'Designed a three-tier role system (Admin, Yard Operations, Client Portal) enforced with PostgreSQL row-level security and an admin approval gate.',
-      'Wrote atomic PostgreSQL RPC transactions and Realtime sync across 32+ migrations for dispatches, material returns, and write-offs with photo evidence.',
-      'Built a rebar tonnage engine (10M to 35M bar sizes) with 80% and 100% quota alerts through Edge Functions, Expo push, and Resend email.',
-      'Integrated two-way QuickBooks Online inventory sync over OAuth 2.0 with HMAC-SHA256 verified webhooks.',
+      'I used PostgreSQL access policies to keep client records private and limit yard staff to stock changes.',
+      'I fixed duplicate order numbers by moving numbering into a locked database function and guarding against double taps.',
+      'I added automated tests for stock calculations to the release workflow in GitHub Actions.',
     ],
     tags: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL'],
   },
   {
     id: 'fic',
     kind: 'work',
-    period: 'May - Dec 2024',
+    period: 'May – Dec 2024',
     title: 'Technology Specialist',
     org: 'Fraser International College',
     location: 'Burnaby, BC',
     summary:
-      'Frontline IT support for students, faculty, and staff. Triaged tickets in Jira, standardized reporting in Excel, and documented root causes for the team.',
+      'I supported 30+ students, instructors and staff. I standardized incident logs and used Excel pivot tables to show which classrooms had recurring network problems.',
   },
   {
-    id: 'sfu',
+    id: 'education',
     kind: 'education',
-    period: 'Sep 2023 - 2027',
+    period: 'Sep 2024 – Dec 2027 (expected)',
     title: 'BSc, Computing Science',
     org: 'Simon Fraser University',
     location: 'Burnaby, BC',
     summary:
-      'Coursework in data structures and algorithms, software engineering, database systems, systems programming, networking, and AI. CGPA 3.76 / 4.33.',
+      'Dean’s Honour Roll, Spring 2026. My coursework includes database systems, machine learning, systems programming and software engineering.',
   },
 ]

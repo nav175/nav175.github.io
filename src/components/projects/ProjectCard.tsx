@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
 import { ArrowUpRight, Globe, Lock, Trophy } from 'lucide-react'
 import type { Project, ProjectLink, ProjectMetric } from '../../data/projects'
+import { decisions } from '../../data/notes'
 import { devpostMark, gitHubMark } from '../../lib/brands'
 import { cn } from '../../lib/cn'
 import { BrandIcon } from '../ui/BrandIcon'
+import { Odometer } from '../ui/Odometer'
 import { SpotlightCard } from '../ui/SpotlightCard'
 
 function LinkIcon({ kind }: { kind: ProjectLink['kind'] }) {
@@ -23,7 +25,7 @@ function ProjectLinks({ project }: { project: Project }) {
   }
 
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="flex flex-wrap gap-1.5 sm:gap-2">
       {project.links.map((link) => (
         <li key={link.href}>
           <a
@@ -32,7 +34,7 @@ function ProjectLinks({ project }: { project: Project }) {
             rel="noreferrer"
             aria-label={`${link.label} for ${project.name} (opens in a new tab)`}
             className={cn(
-              'group inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium whitespace-nowrap',
+              'group inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-[13px] max-sm:px-2.5 font-medium whitespace-nowrap',
               'transition-[background-color,border-color,transform] duration-200 active:scale-[0.97]',
               link.kind === 'demo'
                 ? 'bg-mist text-ink hover:opacity-90'
@@ -42,7 +44,7 @@ function ProjectLinks({ project }: { project: Project }) {
             <LinkIcon kind={link.kind} />
             {link.label}
             <ArrowUpRight
-              className="size-3.5 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+              className="size-3.5 opacity-60 max-sm:hidden transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
               aria-hidden="true"
             />
           </a>
@@ -58,7 +60,7 @@ function ProjectMetrics({ metrics }: { metrics: ProjectMetric[] }) {
       {metrics.map((metric) => (
         <div key={metric.label} className="flex flex-col gap-1">
           <dt className="text-[12.5px] leading-snug text-smoke">{metric.label}</dt>
-          <dd className="order-first font-mono text-[1.0625rem] tracking-[-0.02em] text-mist sm:text-lg">{metric.value}</dd>
+          <dd className="order-first font-mono text-lg font-medium tracking-tight text-mist sm:text-xl"><Odometer value={metric.value} /></dd>
         </div>
       ))}
     </dl>
@@ -90,22 +92,23 @@ interface ProjectCardProps {
 export function ProjectCard({ project, preview, layout = 'stacked', className }: ProjectCardProps) {
   const headingId = `project-${project.id}-title`
   const split = layout === 'split'
+  const decision = split && decisions.find(item => item.project === project.id)
 
   return (
     <SpotlightCard
       id={`project-${project.id}`}
       aria-labelledby={headingId}
       className={cn(
-        'flex scroll-mt-6 flex-col p-5 sm:p-7',
-        split && 'lg:grid lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-12 lg:p-8',
+        'flex min-w-0 scroll-mt-6 flex-col p-5 sm:p-7',
+        split && 'feature lg:grid lg:grid-cols-[1fr_1.08fr] lg:items-center lg:gap-12 lg:p-8',
         className,
       )}
     >
-      <div className={cn('flex flex-col', split && 'lg:py-2 lg:pr-2')}>
+      <div className={cn('flex min-w-0 flex-col', split && 'lg:py-2 lg:pr-2')}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px]">
-          <span className="text-fog">{project.context}</span>
+          {!project.award && <span className="text-fog">{project.context}</span>}
           {project.award ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-signal/25 bg-signal/10 px-2.5 py-1 text-[12px] leading-none font-medium text-signal">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-signal/20 bg-signal/10 px-2.5 py-1 text-[12px] leading-none font-medium text-signal">
               <Trophy className="size-3.5" aria-hidden="true" />
               {project.award}
             </span>
@@ -130,12 +133,15 @@ export function ProjectCard({ project, preview, layout = 'stacked', className }:
         ) : null}
 
         <StackTags items={project.stack} className="mt-6" />
-        <div className="mt-6">
+        {(project.links.length > 0 || project.privateNote) && <div className="mt-6">
           <ProjectLinks project={project} />
-        </div>
+        </div>}
+        {decision && <a href={'#decision-' + project.id} className="mt-5 inline-flex items-center gap-1 self-start text-sm text-fog underline decoration-line-strong underline-offset-4 hover:text-mist">
+          {project.id === 'hyperspace' ? 'How I ranked search results' : 'How I caught sync failures'}
+        </a>}
       </div>
 
-      {preview ? <div className={cn('pt-6', split && 'lg:order-first lg:pt-0')}>{preview}</div> : null}
+      {preview ? <div className={cn('pt-6', split && 'min-w-0 lg:order-first lg:pt-0')}>{preview}</div> : null}
     </SpotlightCard>
   )
 }

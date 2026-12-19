@@ -16,7 +16,7 @@ export function readStoredTheme(): ThemePreference {
   } catch {
     // private mode / blocked storage
   }
-  return 'light'
+  return 'system'
 }
 
 export function systemPrefersDark(): boolean {
@@ -45,6 +45,7 @@ export function applyTheme(preference: ThemePreference) {
   root.classList.toggle('dark', resolved === 'dark')
   root.style.colorScheme = resolved
   root.dataset.theme = preference
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', resolved === 'dark' ? '#08090b' : '#f6f7f9')
   syncFavicon(resolved)
 }
 

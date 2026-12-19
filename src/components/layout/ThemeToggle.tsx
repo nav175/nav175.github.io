@@ -1,36 +1,94 @@
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { Monitor, Moon, Sun } from 'lucide-react'
+import { useHydrated } from '../../hooks/useHydrated'
 import { useTheme } from '../../hooks/useTheme'
-import type { ThemePreference } from '../../lib/theme'
-import { cn } from '../../lib/cn'
+import { resolveTheme, type ThemePreference } from '../../lib/theme'
 
-const icons: Record<ThemePreference, typeof Sun> = {
-  light: Sun,
-  dark: Moon,
-  system: Monitor,
-}
+const modes = [
+  { key: 'light', label: 'Light', Icon: Sun },
+  { key: 'system', label: 'System', Icon: Monitor },
+  { key: 'dark', label: 'Dark', Icon: Moon },
+] as const
 
-export function ThemeToggle({ className }: { className?: string }) {
-  const { preference, cycle } = useTheme()
-  const Icon = icons[preference]
-  const next = preference === 'light' ? 'Dark' : preference === 'dark' ? 'System' : 'Light'
-  const description = `Switch to ${next}`
+export function ThemeToggle() {
+  const { preference: saved, resolved, setPreference } = useTheme()
+  const preference = useHydrated() ? saved : 'system'
+  const [expanded, setExpanded] = useState(false)
+  const group = useRef<HTMLDivElement>(null)
+  const timer = useRef<number | undefined>(undefined)
+
+  function open() {
+    clearTimeout(timer.current)
+    setExpanded(true)
+  }
+
+  function close() {
+    clearTimeout(timer.current)
+    setExpanded(false)
+  }
+
+  useEffect(() => {
+    const outside = (event: PointerEvent) => {
+      if (!group.current?.contains(event.target as Node)) close()
+    }
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') close()
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      clearTimeout(timer.current)
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [])
+
+  function choose(mode: ThemePreference, button: HTMLButtonElement) {
+    if (!expanded) {
+      open()
+      return
+    }
+    const rect = button.getBoundingClientRect()
+    close()
+    if (resolved === resolveTheme(mode) || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPreference(mode)
+      return
+    }
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    document.documentElement.style.setProperty('--wipe-origin', `${x}px ${y}px`)
+    document.startViewTransition(() => flushSync(() => setPreference(mode)))
+  }
 
   return (
-    <button
-      type="button"
-      onClick={cycle}
-      aria-label={description}
-      title={description}
-      className={cn(
-        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-fog',
-        'transition-[color,background-color,border-color,transform] duration-200',
-        'hover:border-overlay/25 hover:bg-overlay/[0.06] hover:text-mist active:scale-[0.97]',
-        'sm:w-auto sm:gap-1.5 sm:px-2.5',
-        className,
-      )}
-    >
-      <Icon className="size-3.5 shrink-0" aria-hidden="true" />
-      <span className="hidden text-[12.5px] font-medium tracking-[-0.01em] sm:inline">{next}</span>
-    </button>
+    <div className="theme-stack" role="group" aria-label="Color theme" ref={group} data-open={expanded}
+      onPointerEnter={event => { if (event.pointerType === 'mouse') open() }}
+      onPointerLeave={event => {
+        if (event.pointerType === 'mouse' && !group.current?.matches(':has(:focus-visible)')) {
+          timer.current = window.setTimeout(close, 140)
+        }
+      }}
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close() }}>
+      <div className="theme-options">
+        {modes.map(({key, label, Icon}) => (
+          <button type="button" key={key} data-mode={key} aria-label={label + ' theme'}
+            aria-pressed={key === preference} tabIndex={expanded || key === preference ? 0 : -1}
+            onFocus={e => { if (e.currentTarget.matches(':focus-visible')) open() }}
+            onKeyDown={event => {
+              if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+              event.preventDefault()
+              open()
+              const items = group.current!.querySelectorAll('button')
+              const offset = event.key === 'ArrowLeft' ? -1 : 1
+              items[(modes.findIndex(mode => mode.key === key) + offset + modes.length) % modes.length].focus()
+            }}
+            onClick={event => choose(key, event.currentTarget)}>
+            <Icon size={15} strokeWidth={1.7} aria-hidden />
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

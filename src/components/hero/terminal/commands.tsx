@@ -16,6 +16,8 @@ import { Row, Rows, TermLink } from './TerminalOutput'
 export interface CommandResult {
   output: ReactNode
   clear?: boolean
+  projectId?: string
+  map?: boolean
 }
 
 interface Command {
@@ -25,6 +27,11 @@ interface Command {
 }
 
 const RESUME_FILE = 'resume.pdf'
+const compactLabels: Record<string, string> = {
+  hyperspace: 'StormHacks win',
+  mapreduce: 'Systems',
+  'iot-embedded': 'Embedded',
+}
 const display = (url: string) => url.replace(/^https:\/\/(www\.)?/, '')
 const out = (output: ReactNode): CommandResult => ({ output })
 
@@ -83,18 +90,30 @@ const commands: Record<string, Command> = {
       out(
         <>
           <p className="text-mist">{profile.name}</p>
-          <p className="text-fog">Computing Science at {profile.school}</p>
-          <p className="text-fog">Based in {profile.location}</p>
+          <p className="text-fog">Computing Science, SFU</p>
+          <p className="text-fog">Surrey, BC, Canada</p>
         </>,
       ),
   },
+  map: {
+    summary: 'Explore my background',
+    run: () => ({ output: null, map: true }),
+  },
+  decisions: {
+    summary: 'Read the reasoning behind the projects',
+    run: () => out(<TermLink href="#decisions">Key decisions</TermLink>),
+  },
+  reflections: {
+    summary: 'Lessons from the work',
+    run: () => out(<TermLink href="#reflections">Reflections</TermLink>),
+  },
   status: {
-    summary: 'Availability',
+    summary: 'Upcoming co-op',
     run: () =>
       out(
         <>
-          <p className="text-signal">● {profile.availability.label.toLowerCase()}</p>
-          <p className="text-fog">{profile.availability.seeking}</p>
+          <p className="text-signal">● {profile.nextRole.title}</p>
+          <p className="text-fog">{profile.nextRole.org}</p>
         </>,
       ),
   },
@@ -108,7 +127,8 @@ const commands: Record<string, Command> = {
               key={project.id}
               name={<TermLink href={`#project-${project.id}`}>{project.id}/</TermLink>}
             >
-              {project.award ? `${project.context}, winner` : project.context}
+              <span className="project-context">{project.award ? 'StormHacks winner' : project.context}</span>
+              <span className="project-context-short">{compactLabels[project.id] ?? project.context}</span>
             </Row>
           ))}
         </Rows>,
@@ -130,8 +150,7 @@ const commands: Record<string, Command> = {
       }
       const project = featuredProjects.find((candidate) => candidate.id.startsWith(target))
       if (!project) return out(<p className="text-fog">No project called {name}. Try projects.</p>)
-      document.getElementById(`project-${project.id}`)?.scrollIntoView({ block: 'start' })
-      return out(<p className="text-fog">Scrolling to {project.name}</p>)
+      return { output: null, projectId: project.id }
     },
   },
   stack: {
@@ -233,17 +252,10 @@ const commands: Record<string, Command> = {
   },
 }
 
-/** Played on load, as if typed. Must stay free of side effects. */
+/** The initial transcript contains only read-only commands. */
 export const INTRO_COMMANDS = ['whoami', 'projects'] as const
 
-export const SUGGESTED_COMMANDS = ['help', 'stack', 'experience', 'contact', 'resume', 'clear'] as const
-
-/** Command string shown when the resume chip is clicked. */
-export const RESUME_TYPED_COMMAND = `open ${RESUME_FILE}`
-
-export function commandForSuggestion(suggestion: string): string {
-  return suggestion === 'resume' ? RESUME_TYPED_COMMAND : suggestion
-}
+export const SUGGESTED_COMMANDS = ['help', 'stack', 'experience', 'contact', 'clear'] as const
 
 export function runCommand(input: string): CommandResult {
   const [name = '', ...args] = input.trim().split(/\s+/)

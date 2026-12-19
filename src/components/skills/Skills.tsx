@@ -2,10 +2,10 @@ import { useState } from 'react'
 import type { CSSProperties } from 'react'
 import { skillGroups } from '../../data/skills'
 import type { Skill, SkillIcon } from '../../data/skills'
+import { useTheme } from '../../hooks/useTheme'
 import { visibleBrandColor } from '../../lib/brands'
 import { cn } from '../../lib/cn'
 import { BrandIcon } from '../ui/BrandIcon'
-import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
 function SkillGlyph({ icon, className }: { icon: SkillIcon; className?: string }) {
@@ -22,10 +22,11 @@ function SkillBadge({ skill, active, onActivate }: { skill: Skill; active: boole
     <li>
       <button
         type="button"
+        aria-pressed={active}
         onPointerEnter={onActivate}
         onFocus={onActivate}
         onClick={onActivate}
-        style={{ '--brand': brandColor(skill) } as CSSProperties}
+        style={{ '--brand': active ? brandColor(skill) : 'var(--color-mist)' } as CSSProperties}
         className={cn(
           'group inline-flex h-9 items-center gap-2 rounded-full border px-3.5 text-[13.5px] transition-[border-color,background-color,color,box-shadow,transform] duration-200 active:scale-[0.97]',
           active
@@ -70,6 +71,7 @@ function Readout({ skill }: { skill: Skill | null }) {
 }
 
 export function Skills() {
+  useTheme() // Recalculate brand contrast after a theme change.
   const [active, setActive] = useState<Skill | null>(null)
 
   return (
@@ -77,11 +79,10 @@ export function Skills() {
       <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
         <SectionHeading
           id="stack-title"
-          title="The stack behind the work"
-          description="Grouped by what I reach for, and tied to where I’ve actually used it."
+          title="Technical skills"
         />
 
-        <Reveal className="mt-12">
+        <div className="mt-12">
           <div className="glass rounded-2xl">
             {skillGroups.map((group) => (
               <div
@@ -106,7 +107,7 @@ export function Skills() {
             ))}
             <Readout skill={active} />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   )

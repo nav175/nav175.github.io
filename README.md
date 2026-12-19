@@ -16,6 +16,14 @@ npm run check   # lint + typecheck + production build
 npm run assets  # regenerate favicons and the social image from Geist outlines
 ```
 
+The production build prerenders the page and structured data into `dist/index.html`. Use `npm run preview` after building to check the result with JavaScript disabled. The development server renders in the browser.
+
+## Edit content
+
+- Project descriptions and metrics live in `src/data/projects.ts`. The interactive portfolio tree uses those entries and the short notes in `src/data/profileTopics.ts`.
+- Edit the decisions and reflections in `src/data/notes.ts`. The HyperSpace playground pairs the tree in `src/data/hyperspaceTopics.ts` with explanations in `src/data/topicNotes.ts`.
+- Check the role and project copy in `index.html` and `scripts/generate-brand-assets.mjs` when changing the introduction. Run `npm run assets` before the production build to refresh the social preview.
+
 ## Deploy
 
 Pushes to `main` build and publish through GitHub Actions (`.github/workflows/deploy.yml`).

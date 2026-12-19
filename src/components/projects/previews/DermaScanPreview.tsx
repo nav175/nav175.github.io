@@ -1,32 +1,21 @@
-import { Boxes, FlaskConical, ScanLine } from 'lucide-react'
-
-const steps = [
-  { Icon: ScanLine, label: 'Ingest images', detail: 'skin-image dataset' },
-  { Icon: FlaskConical, label: 'Evaluate', detail: 'CV scoring pass' },
-  { Icon: Boxes, label: 'Ship in Docker', detail: 'repeatable runtime' },
-] as const
+import { useState } from 'react'
+import { Diagram } from './Diagram'
 
 export function DermaScanPreview() {
+  const [factor, setFactor] = useState(4)
   return (
-    <div className="rounded-xl border border-line bg-carbon/60 p-4 sm:p-5">
-      <p className="font-mono text-[11px] tracking-wide text-smoke uppercase">workflow</p>
-      <ul className="mt-3 space-y-2">
-        {steps.map(({ Icon, label, detail }) => (
-          <li
-            key={label}
-            className="flex items-center gap-3 rounded-lg border border-line bg-graphite/80 px-3 py-2.5 transition-colors hover:border-line-strong"
-          >
-            <span className="grid size-8 shrink-0 place-items-center rounded-md border border-line bg-carbon text-fog">
-              <Icon className="size-3.5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-[13px] font-medium text-mist">{label}</p>
-              <p className="text-[12px] text-fog">{detail}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 font-mono text-[11.5px] text-smoke">automated tests gate every run</p>
-    </div>
+    <Diagram title="Image augmentation, starting from about 7,500 images" label="Dataset size"
+      value={factor} suffix="×" min={1} max={4} onChange={setFactor}
+      result={'~7,500 → ' + (7500 * factor).toLocaleString('en-US') + ' images'}>
+      {Array.from({length: 5}, (_,i) => (
+        <g key={i} transform={`translate(${i===0 ? 20 : 38 + i*51},23)`}>
+          {Array.from({length: 24},(_,j) => (
+            <rect key={j} x={j%4*11} y={Math.floor(j/4)*11} width="8" height="8" rx="1.6"
+              fill={i < 2 ? 'var(--signal)' : 'var(--fog)'} opacity={i > factor ? .08 : i < 2 ? 1 : .85}/>
+          ))}
+        </g>
+      ))}
+      <path stroke="var(--mist)" fill="none" d="M67 54h15m-5-5 5 5-5 5" />
+    </Diagram>
   )
 }

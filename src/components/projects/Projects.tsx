@@ -1,5 +1,5 @@
 import { dermascan, hyperspace, iot, mapreduce, stockroom } from '../../data/projects'
-import { Reveal } from '../ui/Reveal'
+import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ProjectCard } from './ProjectCard'
 import { DermaScanPreview } from './previews/DermaScanPreview'
@@ -11,33 +11,20 @@ import { StockroomPreview } from './previews/StockroomPreview'
 export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="relative">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-48 left-1/2 -z-10 h-[44rem] w-[min(70rem,100%)] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(var(--glow)/0.05),transparent)]"
-      />
-      <div className="mx-auto max-w-6xl px-5 pt-20 pb-12 sm:px-8 lg:pt-24 lg:pb-16">
-        <SectionHeading
-          id="projects-title"
-          title="Selected work"
-          description="The projects on my latest co-op resume, plus the inventory platform I shipped at Skytec Supply."
-        />
-
-        <div className="mt-12 grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
-          <Reveal className="lg:col-span-12">
-            <ProjectCard project={hyperspace} layout="split" preview={<HyperbolicPreview />} />
-          </Reveal>
-          <Reveal className="lg:col-span-6">
-            <ProjectCard project={mapreduce} preview={<MapReducePreview />} />
-          </Reveal>
-          <Reveal className="lg:col-span-6" delay={0.08}>
-            <ProjectCard project={dermascan} preview={<DermaScanPreview />} />
-          </Reveal>
-          <Reveal className="lg:col-span-5">
-            <ProjectCard project={iot} preview={<IotPreview />} />
-          </Reveal>
-          <Reveal className="lg:col-span-7" delay={0.08}>
-            <ProjectCard project={stockroom} preview={<StockroomPreview />} />
-          </Reveal>
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-12 lg:pt-16 sm:px-8 lg:pb-16">
+        <div className="flex items-center gap-6">
+          <SectionHeading id="projects-title" title="Selected work" />
+          <div className="h-px grow bg-linear-to-r from-line-strong to-transparent" />
+          <a href="https://github.com/nav175" target="_blank" rel="noreferrer" className="hidden items-center gap-2 text-sm text-fog hover:text-signal sm:inline-flex">
+            More on GitHub <ArrowUpRight size={16}/>
+          </a>
+        </div>
+        <div className="mt-8 grid gap-4 lg:grid-cols-3">
+          <ProjectCard project={hyperspace} layout="split" className="lg:col-span-3" preview={<HyperbolicPreview />} />
+          <ProjectCard project={stockroom} layout="split" className="lg:col-span-3" preview={<StockroomPreview />} />
+          <ProjectCard project={mapreduce} preview={<MapReducePreview />} />
+          <ProjectCard project={dermascan} preview={<DermaScanPreview />} />
+          <ProjectCard project={iot} preview={<IotPreview />} />
         </div>
       </div>
     </section>

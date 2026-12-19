@@ -159,25 +159,22 @@ function socialImage() {
   const left = 80
 
   const tile = 56
-  const name = text(sans, 'Navjot Singh', { size: 26, weight: 500, tracking: -0.01, x: left + tile + 18, y: 72 + tile / 2 + 9.5 })
+  const domain = text(mono, 'nav175.github.io', { size: 23, weight: 500, tracking: -0.01, x: left + tile + 18, y: 72 + tile / 2 + 9.5 })
 
-  const pillTop = 196
+  const pillTop = 190
   const pillHeight = 44
-  const status = text(sans, 'Open for opportunities', { size: 19, weight: 500, x: left + 44, y: pillTop + pillHeight / 2 + 7 })
+  const status = text(sans, 'Incoming Business Data Analyst at SFU i2I', { size: 21, weight: 500, x: left + 44, y: pillTop + pillHeight / 2 + 7 })
   const pillWidth = 44 + status.width + 22
 
-  const headlineSize = 66
-  const headline = ['Full-stack software,', 'from schema to screen.'].map((line, i) =>
-    text(sans, line, { size: headlineSize, weight: 600, tracking: -0.045, x: left - 3, y: 338 + i * headlineSize * 1.08 }),
-  )
-  const proof = text(sans, 'Inventory platform at Skytec Supply. StormHacks 2026 prize winner.', {
-    size: 24,
-    x: left,
-    y: 478,
+  const name = text(sans, 'Navjot Singh', { size: 106, weight: 600, tracking: -0.056, x: left - 5, y: 354 })
+  const role = text(sans, 'Software Developer & Data Analyst', {
+    size: 40, tracking: -0.03, weight: 450, x: left, y: 422,
   })
-  const url = text(mono, 'nav175.github.io', { size: 20, x: left, y: 566 })
-
-  const widest = Math.max(...headline.map((line) => line.width), proof.width)
+  const projects = [
+    'HyperSpace  ·  StormHacks 2026 winner',
+    'Skytec Stockroom  ·  Inventory and dispatch',
+  ].map((line, i) => text(sans, line, { size: 24, x: left, y: 514 + i * 38 }))
+  const widest = Math.max(...[name, role, ...projects].map(line => line.width))
   if (left + widest > 860) throw new Error(`Social image copy runs into the disk (${Math.round(left + widest)}px)`)
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
@@ -199,8 +196,8 @@ function socialImage() {
       <stop offset="1" stop-color="#fff" stop-opacity="0.01"/>
     </radialGradient>
     <linearGradient id="disk-fade" x1="0" x2="1">
-      <stop offset="0.66" stop-color="#000"/>
-      <stop offset="0.84" stop-color="#fff"/>
+      <stop offset="0.60" stop-color="#000"/>
+      <stop offset="0.76" stop-color="#fff"/>
     </linearGradient>
     <mask id="disk-mask"><rect width="${width}" height="${height}" fill="url(#disk-fade)"/></mask>
     ${edgeGradient('edge')}
@@ -209,20 +206,20 @@ function socialImage() {
   <rect width="${width}" height="${height}" fill="${color.ink}"/>
   <rect width="${width}" height="${height}" fill="url(#grid)" mask="url(#grid-mask)"/>
   <rect width="${width}" height="${height}" fill="url(#glow)"/>
-  <g mask="url(#disk-mask)">${disk(1050, 315, 255)}</g>
+  <g mask="url(#disk-mask)">${disk(1020, 315, 260)}</g>
 
   <rect x="${left + 0.5}" y="72.5" width="${tile - 1}" height="${tile - 1}" rx="15.5" fill="${color.graphite}" stroke="url(#edge)"/>
   <path fill="${color.mist}" transform="translate(${left} 72)" d="${monogramLetters(tile, 21)}"/>
-  <path fill="${color.mist}" d="${name.d}"/>
+  <path fill="${color.mist}" d="${domain.d}"/>
 
   <rect x="${left + 0.5}" y="${pillTop + 0.5}" width="${trim(pillWidth - 1)}" height="${pillHeight - 1}" rx="${(pillHeight - 1) / 2}" fill="#fff" fill-opacity="0.04" stroke="#fff" stroke-opacity="0.1"/>
   <circle cx="${left + 24}" cy="${pillTop + pillHeight / 2}" r="9" fill="${color.signal}" fill-opacity="0.18"/>
   <circle cx="${left + 24}" cy="${pillTop + pillHeight / 2}" r="4.5" fill="${color.signal}"/>
   <path fill="${color.mist}" d="${status.d}"/>
 
-  ${headline.map((line) => `<path fill="${color.mist}" d="${line.d}"/>`).join('\n  ')}
-  <path fill="${color.fog}" d="${proof.d}"/>
-  <path fill="${color.smoke}" d="${url.d}"/>
+  <path fill="${color.mist}" d="${name.d}"/>
+  <path fill="${color.mist}" d="${role.d}"/>
+  ${projects.map(line => `<path fill="${color.fog}" d="${line.d}"/>`).join('\n  ')}
 </svg>
 `
 }

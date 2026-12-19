@@ -1,95 +1,108 @@
-import { useEffect, useState } from 'react'
-import { useMotionValueEvent, useScroll } from 'motion/react'
-import { FileText } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Menu, X } from 'lucide-react'
 import { profile } from '../../data/profile'
-import { cn } from '../../lib/cn'
-import { ButtonLink } from '../ui/ButtonLink'
 import { Monogram } from '../ui/Monogram'
 import { ThemeToggle } from './ThemeToggle'
 
 const links = [
   { id: 'projects', label: 'Work' },
-  { id: 'stack', label: 'Stack' },
+  { id: 'decisions', label: 'Decisions' },
   { id: 'experience', label: 'Experience' },
+  { id: 'stack', label: 'Skills' },
+  { id: 'reflections', label: 'Reflections' },
   { id: 'contact', label: 'Contact' },
 ]
 
-export function Nav() {
+export function Nav({ recruiter, toggleRecruiter }: { recruiter: boolean, toggleRecruiter: () => void }) {
   const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState<string | null>(null)
-  const { scrollY } = useScroll()
-
-  useMotionValueEvent(scrollY, 'change', (y) => {
-    setScrolled(y > 12)
-    if (window.innerHeight + y >= document.documentElement.scrollHeight - 4) setActive('contact')
-  })
+  const [active, setActive] = useState<string>()
+  const [menu, setMenu] = useState(false)
+  const menuToggle = useRef<HTMLButtonElement>(null)
+  const menuLinks = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
-    const targets = ['top', ...links.map((link) => link.id)]
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null)
-    const observer = new IntersectionObserver(
-      (observed) => {
-        for (const entry of observed) {
-          if (entry.isIntersecting) setActive(entry.target.id === 'top' ? null : entry.target.id)
-        }
-      },
-      { rootMargin: '-45% 0px -50% 0px' },
-    )
-    targets.forEach((target) => observer.observe(target))
-    return () => observer.disconnect()
-  }, [])
+    const list = menuLinks.current
+    const sections = recruiter ? [] : links.map(({ id }) => document.getElementById(id)!)
+    const starts: number[] = []
+    let bottom = 0
+
+    function update() {
+      const y = window.scrollY
+      setScrolled(y > 12)
+      if (!list) return
+      const index = starts.findLastIndex(start => y >= start)
+      setActive(links[index]?.id)
+      if (index < 0) return
+      const start = starts[index]
+      const end = starts[index + 1] ?? bottom
+      const progress = Math.min(1, (y - start) / (end - start))
+      list.style.setProperty('--section-progress', String(progress))
+    }
+
+    // Measure only on layout changes. Follow a reading line 35% down the viewport.
+    function measure() {
+      const line = window.innerHeight * .35
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+      const tops = sections.map(section => section.getBoundingClientRect().top + window.scrollY)
+      bottom = document.documentElement.scrollHeight - window.innerHeight
+      let end = bottom
+      for (let i = tops.length - 1; i >= 0; i--) {
+        // Give Contact room to fill on tall screens without taking over when
+        // a link scrolls the previous section to just below the fixed header.
+        const previousAnchor = i ? tops[i - 1] - padding : 0
+        const reserve = Math.min(window.innerHeight * .2, Math.max(1, (end - previousAnchor) / 2))
+        starts[i] = Math.min(tops[i] - line, end - reserve)
+        end = starts[i]
+      }
+      update()
+    }
+
+    const observer = new ResizeObserver(measure)
+    observer.observe(document.body)
+    sections.forEach(section => observer.observe(section))
+    window.addEventListener('resize', measure)
+    window.addEventListener('scroll', update, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('scroll', update)
+    }
+  }, [recruiter])
 
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-300',
-        scrolled ? 'border-line bg-ink/75 backdrop-blur-xl backdrop-saturate-150' : 'border-transparent',
-      )}
-    >
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-3 rounded-[10px]" aria-label={`${profile.name}, back to top`}>
+    <header className={'site-nav' + (scrolled || menu ? ' solid' : '')}
+      onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false) }}
+      onKeyDown={e => { if (menu && e.key === 'Escape') { setMenu(false); menuToggle.current?.focus() } }}>
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 max-[390px]:gap-1 sm:px-8">
+        <a href={recruiter ? '#resume' : '#top'} className="flex items-center gap-2.5 rounded-[10px] max-[390px]:gap-1.5" aria-label={profile.name + ', back to top'} onClick={event => {
+          setMenu(false)
+          if (recruiter) {
+            event.preventDefault()
+            window.scrollTo({ top: 0 })
+          }
+        }}>
           <Monogram />
-          <span className="hidden text-[14.5px] font-medium tracking-[-0.01em] text-mist sm:inline">{profile.name}</span>
+          <span className="text-[14.5px] font-medium tracking-tight whitespace-nowrap max-[435px]:text-[13px] max-[390px]:hidden">{profile.name}</span>
         </a>
-
-        <div className="flex items-center gap-2">
-          <ul className="flex items-center">
-            {links.map((link) => {
-              const current = active === link.id
-              return (
-                <li key={link.id}>
-                  <a
-                    href={`#${link.id}`}
-                    aria-current={current ? 'true' : undefined}
-                    className={cn(
-                      'relative block rounded-full px-2 py-1.5 text-[13.5px] transition-colors duration-200 sm:px-3',
-                      current ? 'text-mist' : 'text-fog hover:text-mist',
-                    )}
-                  >
-                    {link.label}
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'absolute inset-x-2 -bottom-4 h-px bg-mist transition-opacity duration-300 sm:inset-x-3',
-                        current ? 'opacity-100' : 'opacity-0',
-                      )}
-                    />
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+        {!recruiter && <ul ref={menuLinks} id="links" className={'nav-links' + (menu ? ' expanded' : '')}>
+          {links.map(link => (
+            <li key={link.id}>
+              <a href={'#'+link.id} aria-current={active === link.id ? 'location' : undefined} onClick={() => setMenu(false)}>
+                <span>{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>}
+        <div className="flex items-center gap-2 max-[390px]:gap-1 sm:gap-3">
           <ThemeToggle />
-          <ButtonLink
-            href={profile.links.resume}
-            external
-            size="sm"
-            icon={<FileText className="size-3.5" aria-hidden="true" />}
-            className="max-md:hidden"
-          >
-            Resume
-          </ButtonLink>
+          <button type="button" className="recruiter-switch" role="switch" aria-label="Recruiter mode"
+            aria-checked={recruiter} onClick={() => { setMenu(false); toggleRecruiter() }}>
+            <span>Recruiter<span> mode</span></span><i aria-hidden="true"/>
+          </button>
+          {!recruiter && <button ref={menuToggle} className="grid size-9 place-items-center rounded-lg text-fog lg:hidden"
+            aria-expanded={menu} aria-controls="links" aria-label="Navigation menu" onClick={() => setMenu(!menu)}>
+            {menu ? <X size={20}/> : <Menu size={20}/>}
+          </button>}
         </div>
       </nav>
     </header>

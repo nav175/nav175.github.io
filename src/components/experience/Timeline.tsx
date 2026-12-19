@@ -5,7 +5,6 @@ import { timeline } from '../../data/experience'
 import type { TimelineEntry, TimelineKind } from '../../data/experience'
 import { cn } from '../../lib/cn'
 import { StackTags } from '../projects/ProjectCard'
-import { Reveal } from '../ui/Reveal'
 
 const kindIcon: Record<TimelineKind, typeof Briefcase> = {
   work: Briefcase,
@@ -16,7 +15,7 @@ const kindIcon: Record<TimelineKind, typeof Briefcase> = {
 function TimelineItem({ entry }: { entry: TimelineEntry }) {
   const Icon = kindIcon[entry.kind]
   return (
-    <li className="relative pl-12 sm:pl-14">
+    <li id={entry.id} className="relative scroll-mt-10 pl-12 sm:pl-14">
       <span
         aria-hidden="true"
         className={cn(
@@ -27,7 +26,7 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
         <Icon className="size-3.5" />
       </span>
 
-      <Reveal y={12}>
+      <div>
         <p className="pt-1.5 font-mono text-[12px] text-smoke">{entry.period}</p>
         <h3 className="mt-2 text-lg font-semibold tracking-[-0.02em] text-mist">{entry.title}</h3>
         <p className="mt-0.5 text-[14.5px] text-fog">
@@ -66,7 +65,7 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
             <span className="sr-only">(opens in a new tab)</span>
           </a>
         ) : null}
-      </Reveal>
+      </div>
     </li>
   )
 }

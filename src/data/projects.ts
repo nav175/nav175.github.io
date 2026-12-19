@@ -27,16 +27,16 @@ export interface Project {
 export const hyperspace: Project = {
   id: 'hyperspace',
   name: 'HyperSpace',
-  context: 'StormHacks 2026',
-  award: 'StormHacks 2026 Hackathon Winner',
+  context: 'AI knowledge map',
+  award: 'StormHacks 2026 winner',
   summary:
-    'A knowledge map of AI on a hyperbolic disk. Click a topic and the map recenters around it, so what you focus on grows while the rest stays in view.',
+    'Our team of three mapped AI topics from Wikipedia. I built the search and Q&A features, including clickable citations that take you from an answer to its sources on the map.',
   metrics: [
     { value: '5,635', label: 'Wikipedia topics' },
-    { value: '29', label: 'fields, 6 levels deep' },
-    { value: 'Hybrid', label: 'vector + full-text search' },
+    { value: '29', label: 'domains' },
+    { value: '1,024', label: 'vector dimensions' },
   ],
-  stack: ['Next.js', 'TypeScript', 'TiDB', 'Gemini API', 'Canvas'],
+  stack: ['Next.js', 'TypeScript', 'TiDB', 'Gemini API', 'BM25'],
   links: [
     { kind: 'demo', label: 'Live demo', href: 'https://hyperspace-henna.vercel.app' },
     { kind: 'code', label: 'Code', href: 'https://github.com/nav175/HyperSpace' },
@@ -46,42 +46,33 @@ export const hyperspace: Project = {
 
 export const mapreduce: Project = {
   id: 'mapreduce',
-  name: 'Multithreaded MapReduce Engine',
-  context: 'Systems coursework',
+  name: 'MapReduce Engine',
+  context: 'Systems programming',
   summary:
-    'A concurrent MapReduce-style engine in C/C++ that parses large datasets, fans work across threads, and visualizes latency across the pipeline.',
-  metrics: [
-    { value: 'C/C++', label: 'native engine' },
-    { value: 'Multi-thread', label: 'map and reduce stages' },
-  ],
-  stack: ['C', 'C++', 'Shell', 'Data Analysis'],
+    'I built a parallel processing library in C. It splits inputs across workers, groups keys and protects shared results with a mutex. It passed all 25 course tests, including race and leak checks.',
+  metrics: [],
+  stack: ['C', 'POSIX threads', 'Linux', 'CMake'],
   links: [],
 }
 
 export const dermascan: Project = {
   id: 'dermascan',
   name: 'DermaScan AI',
-  context: 'Workflow automation',
+  context: 'Computer vision',
   summary:
-    'A computer-vision workflow that evaluates skin-image data, with automated tests and a Dockerized runtime for repeatable runs.',
-  metrics: [
-    { value: 'CV', label: 'image evaluation pipeline' },
-    { value: 'Docker', label: 'containerized runs' },
-  ],
-  stack: ['Python', 'Docker', 'Automated Testing'],
+    'I fine-tuned a PyTorch image classifier for a research prototype. I expanded the training set from about 7,500 to 30,000 images and ran 35 epochs on AWS.',
+  metrics: [],
+  stack: ['Python', 'PyTorch', 'AWS', 'Docker'],
   links: [],
 }
 
 export const iot: Project = {
   id: 'iot-embedded',
-  name: 'IoT & Embedded Systems',
-  context: 'Sensor automation & firmware',
+  name: 'Sensor Automation',
+  context: 'Embedded systems',
   summary:
-    'Low-level microcontroller firmware in C for real-time sensor input and actuator control, plus Python telemetry for acquisition and logging.',
-  metrics: [
-    { value: 'C', label: 'firmware on Arduino' },
-    { value: 'Python', label: 'telemetry scripts' },
-  ],
+    'I wrote Arduino firmware to trigger a relay when sensor readings crossed a threshold. A Python service logged the readings while I checked the signals on an oscilloscope.',
+  metrics: [],
   stack: ['C', 'Python', 'Arduino', 'Hardware Testing'],
   links: [],
 }
@@ -89,17 +80,17 @@ export const iot: Project = {
 export const stockroom: Project = {
   id: 'skytec-stockroom',
   name: 'Skytec Stockroom',
-  context: 'Co-op at Skytec Supply',
+  context: 'Skytec Supply',
   summary:
-    'Inventory, rental dispatch, and rebar tonnage tracking for an equipment rental company, shipped to iOS, Android, and the web from one codebase.',
+    'I co-built the app a construction supplier uses to track rentals and dispatch equipment. I designed most of the database, built two-way QuickBooks sync and handled the App Store release.',
   metrics: [
     { value: '3', label: 'platforms, one codebase' },
     { value: '32+', label: 'SQL migrations' },
-    { value: '3-tier', label: 'roles behind row-level security' },
+    { value: '3', label: 'access levels' },
   ],
   stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL'],
   links: [],
   privateNote: 'Proprietary codebase, built for Skytec Supply',
 }
 
-export const featuredProjects: Project[] = [hyperspace, mapreduce, dermascan, iot, stockroom]
+export const featuredProjects: Project[] = [hyperspace, stockroom, mapreduce, dermascan, iot]

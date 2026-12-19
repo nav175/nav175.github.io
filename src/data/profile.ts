@@ -2,19 +2,13 @@ const resumeUrl = `${import.meta.env.BASE_URL}assets/pdf/Navjot-Resume.pdf`
 
 export const profile = {
   name: 'Navjot Singh',
-  firstName: 'Navjot',
-  initials: 'NS',
-  headline: 'Full-stack software, from schema to screen.',
-  intro:
-    'I’m Navjot, a Computing Science student at SFU. I’ve shipped an enterprise inventory platform and a prize-winning hackathon project.',
   school: 'Simon Fraser University',
-  location: 'British Columbia, Canada',
+  location: 'Surrey, British Columbia, Canada',
   email: 'nsn8@sfu.ca',
   spokenLanguages: ['English', 'Punjabi', 'Hindi'],
-  availability: {
-    open: true,
-    label: 'Open for opportunities',
-    seeking: 'Software engineering internships and new-grad roles',
+  nextRole: {
+    title: 'Incoming Business Data Analyst',
+    org: 'SFU i2I Research & Innovation Institute, Spring 2027',
   },
   links: {
     github: 'https://github.com/nav175',
