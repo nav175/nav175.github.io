@@ -115,6 +115,7 @@ const commands: Record<string, Command> = {
         <>
           <p className="text-signal">● {profile.nextRole.title}</p>
           <p className="text-fog">{profile.nextRole.org}</p>
+          <p className="text-fog">Open to {profile.openTo}</p>
         </>,
       ),
   },

@@ -72,7 +72,7 @@ export const skillGroups: SkillGroup[] = [
     label: 'Web & mobile',
     skills: [
       { name: 'React', icon: brand(siReact), usedIn: 'HyperSpace’s map and interface, and this site.' },
-      { name: 'React Native', icon: brand(siReact), usedIn: 'Skytec Stockroom on iOS, Android, and the web from one codebase.' },
+      { name: 'React Native', icon: brand(siReact), usedIn: 'Skytec Stockroom on iOS, Android, and the web from one codebase, and Ironlog, my workout tracker.' },
       { name: 'Expo', icon: brand(siExpo), usedIn: 'Builds and push notifications for Skytec Stockroom.' },
       { name: 'Next.js', icon: brand(siNextdotjs), usedIn: 'HyperSpace’s app and its search, ask, and grow API routes.' },
       { name: 'Node.js', icon: brand(siNodedotjs), usedIn: 'HyperSpace’s API routes, and the server behind the SYNC social platform.' },
@@ -82,8 +82,8 @@ export const skillGroups: SkillGroup[] = [
     id: 'cloud',
     label: 'Tools & integrations',
     skills: [
-      { name: 'Supabase', icon: brand(siSupabase), usedIn: 'Sign-in, live updates and server functions in Skytec Stockroom, and sign-in and data for BoxDesk.' },
-      { name: 'Gemini API', icon: brand(siGooglegemini), usedIn: 'Grows branches, explains links, and answers questions in HyperSpace.' },
+      { name: 'Supabase', icon: brand(siSupabase), usedIn: 'Sign-in, live updates and server functions in Skytec Stockroom, and sign-in and data for BoxDesk and Ironlog.' },
+      { name: 'Gemini API', icon: brand(siGooglegemini), usedIn: 'Grows branches and answers questions in HyperSpace, and builds workouts from a plain description in Ironlog.' },
       { name: 'Vercel', icon: brand(siVercel), usedIn: 'Hosting HyperSpace’s live demo.' },
       { name: 'QuickBooks API', icon: brand(siQuickbooks), usedIn: 'Two-way inventory sync over OAuth 2.0 with HMAC-verified webhooks.' },
       { name: 'Flask', icon: brand(siFlask), usedIn: 'Serving DermaScan AI predictions, and FluxChat’s browser interface.' },

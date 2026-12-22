@@ -111,7 +111,8 @@ export const boxdesk: Project = {
 export const featuredProjects: Project[] = [hyperspace, stockroom, boxdesk, mapreduce, dermascan, iot]
 
 /** Everything else, shown as a compact list. */
-export const moreProjects: { name: string; text: string; stack: string; year: string }[] = [
+export const moreProjects: { name: string; text: string; stack: string; year: string; href?: string }[] = [
+  { name: 'Ironlog', text: 'A workout tracker that turns a plain description into a full workout, then suggests your next weight and reps.', stack: 'React Native, Supabase, Gemini', year: '2026', href: 'https://ironlog-tracker.expo.app' },
   { name: 'FluxChat', text: 'A group chat over raw TCP, with private messages and a live roster. Team of three.', stack: 'Python, sockets, Flask', year: '2026' },
   { name: 'Home Lab', text: 'A private network across my devices, with my own services in containers.', stack: 'Tailscale, Docker, Linux', year: '2026' },
   { name: 'Workout Tracker', text: 'A native iPhone app for logging sets, reps and weights that works fully offline.', stack: 'SwiftUI, Core Data', year: '2025' },

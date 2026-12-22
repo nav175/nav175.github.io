@@ -59,7 +59,7 @@ export function Footer() {
               Let’s get in touch.
             </h2>
             <p className="mt-5 max-w-md leading-relaxed text-pretty text-fog">
-              Have a role in mind or a question about my work? Email is the best way to reach me.
+              I’m open to {profile.openTo}, in Greater Vancouver, remote or with relocation. Email is the best way to reach me.
             </p>
           </div>
 

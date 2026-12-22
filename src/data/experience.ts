@@ -38,12 +38,13 @@ export const timeline: TimelineEntry[] = [
     org: 'The UPS Store',
     location: 'Surrey, BC',
     summary:
-      'I build the store’s in-house software and work its counter. I made BoxDesk, the live app it uses to manage rental mailboxes, by myself from start to finish.',
+      'I build the store’s in-house software and look after its technology. I made BoxDesk, the live app it uses to manage rental mailboxes, by myself from start to finish.',
     highlights: [
       'BoxDesk handles rentals, renewals, cancellations, holder records, receipts and reports.',
       'Owners, managers and associates each get their own access, enforced by the database. Changes are logged, and owners can undo a recent one.',
       'I brought in holder records from the store’s older system and built a check that flags differences between the two.',
-      'I’m now working on more software for the store.',
+      'I deployed the store’s new workstations, moved the data over from the old PCs, and handle printer, workstation and software issues.',
+      'I also help design and produce print materials such as business cards, and I’m now working on more software for the store.',
     ],
     tags: ['JavaScript', 'Supabase', 'PostgreSQL', 'Python', 'Cloudflare Pages'],
     link: { label: 'See BoxDesk', href: '#project-boxdesk' },

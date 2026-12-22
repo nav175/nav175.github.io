@@ -70,6 +70,8 @@ export function StatusIndicator() {
             <p className="text-[12.5px] text-smoke">Spring 2027 co-op</p>
             <p className="mt-1 text-[14.5px] leading-snug text-mist">SFU i2I Research &amp; Innovation Institute</p>
             <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-line pt-4 text-[12.5px]">
+              <dt className="text-smoke">Open to</dt>
+              <dd className="text-mist">Summer 2027 co-ops and internships</dd>
               <dt className="text-smoke">Based in</dt>
               <dd className="text-fog">{profile.location}</dd>
               <dt className="text-smoke">Studying</dt>

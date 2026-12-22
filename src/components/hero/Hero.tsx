@@ -18,7 +18,7 @@ export function Hero() {
             <span className="sr-only">Navjot Singh. </span>Software and data,<br />from schema to screen.
           </h1>
           <p className="mt-5 max-w-[30em] text-[1.0625rem] leading-relaxed text-pretty text-fog sm:text-lg">
-            I’m <strong className="font-medium text-mist">Navjot Singh</strong>, a Computing Science student at SFU. I co-built <a href="#project-skytec-stockroom">Skytec Stockroom</a>, won StormHacks with <a href="#project-hyperspace">HyperSpace</a>, and built <a href="#project-boxdesk">BoxDesk</a> for The UPS Store.
+            I’m <strong className="font-medium text-mist">Navjot Singh</strong>, a Computing Science student at SFU. I co-built <a href="#project-skytec-stockroom">Skytec Stockroom</a>, won StormHacks with <a href="#project-hyperspace">HyperSpace</a>, and built <a href="#project-boxdesk">BoxDesk</a> for The UPS Store. <span className="text-mist">I’m open to {profile.openTo}.</span>
           </p>
           <div className="hero-links mt-8 flex flex-wrap items-center gap-2">
             <ButtonLink variant="primary" href={`mailto:${profile.email}`} icon={<Mail className="size-4" aria-hidden="true" />}>

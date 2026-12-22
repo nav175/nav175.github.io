@@ -10,6 +10,7 @@ export const profile = {
     title: 'Incoming Business Analyst',
     org: 'SFU i2I Research & Innovation Institute, Spring 2027',
   },
+  openTo: 'software and data co-ops and internships for summer 2027',
   links: {
     github: 'https://github.com/nav175',
     linkedin: 'https://www.linkedin.com/in/navjot-s',

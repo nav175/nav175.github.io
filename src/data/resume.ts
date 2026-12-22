@@ -59,12 +59,14 @@ export const resumeExperience: ResumeEntry[] = [
       'Built **BoxDesk**, the store’s live mailbox rental app, **by myself from start to finish** with JavaScript, Supabase and Cloudflare Pages. It covers rentals, renewals, cancellations, holder records, receipts and reports.',
       'Enforced **owner, manager and associate permissions** in PostgreSQL, saved each rental and its payment record in one transaction, and added an audit log with undo.',
       'Imported holder records from the store’s older system, and built a check that **compares the two**.',
-      'Now building **more software for the store** while working its counter.',
+      'Deployed and configured the store’s **new workstations**, including hardware and software setup and **data migration** from the old PCs.',
+      'Provide **on-site technical support** for workstations, printers and software, and help design and produce print materials such as business cards.',
+      'Now building **more software for the store**.',
     ],
     short: [
       'Built **BoxDesk**, the store’s live mailbox rental app, **by myself from start to finish** with JavaScript, Supabase and Cloudflare Pages. It covers rentals, renewals, cancellations, holder records, receipts and reports.',
       'Enforced **owner, manager and associate permissions** in PostgreSQL, with an audit log and undo.',
-      'Now building **more software for the store** while working its counter.',
+      'Deployed **new workstations** with **data migration** from the old PCs, and provide printer and software support.',
     ],
   },
   {
@@ -120,6 +122,20 @@ export const resumeProjects: ResumeEntry[] = [
     short: [
       'Built the **interactive map** of 5,635 AI topics and the API routes behind it, on a team of three.',
       'Combined **vector and keyword search** in TiDB, and built **Q&A with cited sources (RAG)**.',
+    ],
+  },
+  {
+    title: 'Ironlog | Workout Tracker',
+    link: { label: 'ironlog-tracker.expo.app', href: 'https://ironlog-tracker.expo.app' },
+    org: 'React Native (Expo), Supabase, Google Gemini API',
+    period: 'Nov 2026 – Present',
+    points: [
+      'Built a live workout tracker that uses the **Gemini API** to turn a plain description into a full workout, with a built-in builder that works without AI.',
+      'Suggests the next weight and reps from past sessions, and reports **personal records, weekly volume and muscles trained**.',
+      'Syncs workouts through **Supabase**, and lets people follow other athletes and compare lifts.',
+    ],
+    short: [
+      'Built a live workout tracker that uses the **Gemini API** to turn a plain description into a full workout.',
     ],
   },
   {
@@ -181,9 +197,6 @@ export const resumeProjects: ResumeEntry[] = [
       'Wrote a **C library** that maps, sorts, groups and reduces by key in parallel, with a mutex protecting shared results.',
       'Passed **all 25 course tests**, including data-race and memory-leak checks.',
     ],
-    short: [
-      'Wrote a **C library** that processes data in parallel. Passed **all 25 course tests**, including data-race checks.',
-    ],
   },
   {
     title: 'DermaScan AI | Image Classifier',
@@ -194,7 +207,7 @@ export const resumeProjects: ResumeEntry[] = [
       'Set timeouts from measured run times so overnight training never hung, and packaged the pipeline in **Docker**.',
     ],
     short: [
-      'Fine-tuned a **PyTorch** skin-lesion classifier on 7,500 images, expanded to 30,000, over 35 epochs on AWS, and served it through a **Flask REST API**.',
+      'Fine-tuned a **PyTorch** skin-lesion classifier on 7,500 images, expanded to 30,000, and served it with **Flask**.',
     ],
   },
   {

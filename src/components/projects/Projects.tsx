@@ -30,9 +30,13 @@ export function Projects() {
         </div>
         <h3 className="mt-14 text-lg font-semibold tracking-tight text-mist">More projects</h3>
         <ul className="more-projects">
-          {moreProjects.map(({ name, text, stack, year }) => (
+          {moreProjects.map(({ name, text, stack, year, href }) => (
             <li key={name}>
-              <h4>{name}</h4>
+              <h4>
+                {href
+                  ? <a href={href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-signal">{name} <ArrowUpRight size={14} aria-hidden/></a>
+                  : name}
+              </h4>
               <p>{text}</p>
               <span>{stack}</span>
               <time>{year}</time>

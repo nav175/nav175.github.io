@@ -70,6 +70,7 @@ export function Resume() {
         <a href={'mailto:' + profile.email}>{profile.email}</a>
         <a href={profile.links.github}>github.com/nav175</a>
         <a href={profile.links.linkedin}>linkedin.com/in/navjot-s</a>
+        <span className="basis-full">Open to {profile.openTo}</span>
       </address>
       <section>
         <h2>Education</h2>
