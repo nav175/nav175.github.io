@@ -29,6 +29,7 @@ interface Command {
 const RESUME_FILE = 'resume.pdf'
 const compactLabels: Record<string, string> = {
   hyperspace: 'StormHacks win',
+  boxdesk: 'UPS Store',
   mapreduce: 'Systems',
   'iot-embedded': 'Embedded',
 }
@@ -105,7 +106,7 @@ const commands: Record<string, Command> = {
   },
   reflections: {
     summary: 'Lessons from the work',
-    run: () => out(<TermLink href="#reflections">Reflections</TermLink>),
+    run: () => out(<TermLink href="#reflections">Lessons learned</TermLink>),
   },
   status: {
     summary: 'Upcoming co-op',
@@ -255,7 +256,7 @@ const commands: Record<string, Command> = {
 /** The initial transcript contains only read-only commands. */
 export const INTRO_COMMANDS = ['whoami', 'projects'] as const
 
-export const SUGGESTED_COMMANDS = ['help', 'stack', 'experience', 'contact', 'clear'] as const
+export const SUGGESTED_COMMANDS = ['help', 'stack', 'resume', 'experience', 'contact'] as const
 
 export function runCommand(input: string): CommandResult {
   const [name = '', ...args] = input.trim().split(/\s+/)

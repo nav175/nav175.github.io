@@ -30,15 +30,14 @@ export const hyperspace: Project = {
   context: 'AI knowledge map',
   award: 'StormHacks 2026 winner',
   summary:
-    'Our team of three mapped AI topics from Wikipedia. I built the search and Q&A features, including clickable citations that take you from an answer to its sources on the map.',
+    'An interactive map of AI topics from Wikipedia, made by a team of three. I built the map display and the backend behind it: search that understands plain questions, and answers with citations that take you to their sources on the map.',
   metrics: [
     { value: '5,635', label: 'Wikipedia topics' },
     { value: '29', label: 'domains' },
-    { value: '1,024', label: 'vector dimensions' },
   ],
-  stack: ['Next.js', 'TypeScript', 'TiDB', 'Gemini API', 'BM25'],
+  stack: ['Next.js', 'React', 'TypeScript', 'Canvas', 'TiDB', 'Gemini API', 'BM25'],
   links: [
-    { kind: 'demo', label: 'Live demo', href: 'https://hyperspace-henna.vercel.app' },
+    { kind: 'demo', label: 'Live demo', href: 'https://hyperspacemap.tech' },
     { kind: 'code', label: 'Code', href: 'https://github.com/nav175/HyperSpace' },
     { kind: 'devpost', label: 'Devpost', href: 'https://devpost.com/software/hyperspace' },
   ],
@@ -60,9 +59,9 @@ export const dermascan: Project = {
   name: 'DermaScan AI',
   context: 'Computer vision',
   summary:
-    'I fine-tuned a PyTorch image classifier for a research prototype. I expanded the training set from about 7,500 to 30,000 images and ran 35 epochs on AWS.',
+    'I fine-tuned a PyTorch image classifier for a research prototype. I expanded the training set from about 7,500 to 30,000 images and trained it on AWS, then served predictions through a Flask API.',
   metrics: [],
-  stack: ['Python', 'PyTorch', 'AWS', 'Docker'],
+  stack: ['Python', 'PyTorch', 'Flask', 'AWS', 'Docker'],
   links: [],
 }
 
@@ -84,13 +83,40 @@ export const stockroom: Project = {
   summary:
     'I co-built the app a construction supplier uses to track rentals and dispatch equipment. I designed most of the database, built two-way QuickBooks sync and handled the App Store release.',
   metrics: [
+    { value: 'Live', label: 'on the App Store' },
+    { value: '2-way', label: 'QuickBooks sync' },
     { value: '3', label: 'platforms, one codebase' },
-    { value: '32+', label: 'SQL migrations' },
-    { value: '3', label: 'access levels' },
   ],
   stack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL'],
   links: [],
   privateNote: 'Proprietary codebase, built for Skytec Supply',
 }
 
-export const featuredProjects: Project[] = [hyperspace, stockroom, mapreduce, dermascan, iot]
+export const boxdesk: Project = {
+  id: 'boxdesk',
+  name: 'BoxDesk',
+  context: 'The UPS Store',
+  summary:
+    'The live app The UPS Store in Surrey uses to manage its rental mailboxes. I built it by myself, from start to finish. It handles rentals, renewals, cancellations and reports, and gives owners, managers and associates different access.',
+  metrics: [
+    { value: 'Live', label: 'in the store' },
+    { value: '3', label: 'staff access levels' },
+    { value: 'Solo', label: 'start to finish' },
+  ],
+  stack: ['JavaScript', 'Supabase', 'PostgreSQL', 'Python', 'Cloudflare Pages'],
+  links: [],
+  privateNote: 'Private app, built for The UPS Store',
+}
+
+export const featuredProjects: Project[] = [hyperspace, stockroom, boxdesk, mapreduce, dermascan, iot]
+
+/** Everything else, shown as a compact list. */
+export const moreProjects: { name: string; text: string; stack: string; year: string }[] = [
+  { name: 'FluxChat', text: 'A group chat over raw TCP, with private messages and a live roster. Team of three.', stack: 'Python, sockets, Flask', year: '2026' },
+  { name: 'Home Lab', text: 'A private network across my devices, with my own services in containers.', stack: 'Tailscale, Docker, Linux', year: '2026' },
+  { name: 'Workout Tracker', text: 'A native iPhone app for logging sets, reps and weights that works fully offline.', stack: 'SwiftUI, Core Data', year: '2025' },
+  { name: 'StudyPal', text: 'A prototype web tool for working through course materials.', stack: 'Python, JavaScript', year: '2025' },
+  { name: 'SkyFare', text: 'A dashboard that compares live flight prices, with a travel chatbot. Team of four.', stack: 'Figma, JavaScript, Gemini', year: '2025' },
+  { name: 'SYNC', text: 'A privacy-focused social platform with real-time messaging. Team of five.', stack: 'Node.js, Angular, PostgreSQL', year: '2024' },
+  { name: 'Weather & Transit', text: 'Two iPhone apps built on live weather and transit data.', stack: 'Swift, MapKit', year: '2024' },
+]

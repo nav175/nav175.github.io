@@ -69,7 +69,7 @@ function ProjectMetrics({ metrics }: { metrics: ProjectMetric[] }) {
 
 export function StackTags({ items, className }: { items: string[]; className?: string }) {
   return (
-    <ul className={cn('flex flex-wrap gap-1.5', className)} aria-label="Built with">
+    <ul className={cn('flex flex-wrap gap-1.5', className)} aria-label="Tools and features">
       {items.map((item) => (
         <li
           key={item}
@@ -136,7 +136,7 @@ export function ProjectCard({ project, preview, layout = 'stacked', className }:
         {(project.links.length > 0 || project.privateNote) && <div className="mt-6">
           <ProjectLinks project={project} />
         </div>}
-        {decision && <a href={'#decision-' + project.id} className="mt-5 inline-flex items-center gap-1 self-start text-sm text-fog underline decoration-line-strong underline-offset-4 hover:text-mist">
+        {decision && <a href={'#decision-' + project.id} className="mt-4 inline-flex items-center gap-1 self-start py-1 text-sm text-fog underline decoration-line-strong underline-offset-4 hover:text-mist">
           {project.id === 'hyperspace' ? 'How I ranked search results' : 'How I caught sync failures'}
         </a>}
       </div>

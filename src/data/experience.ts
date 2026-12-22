@@ -18,11 +18,35 @@ export const timeline: TimelineEntry[] = [
     id: 'i2i',
     kind: 'work',
     period: 'Jan – Apr 2027',
-    title: 'Incoming Business Data Analyst',
+    title: 'Incoming Business Analyst',
     org: 'SFU i2I Research & Innovation Institute',
     location: 'Burnaby, BC',
     summary:
-      'During this co-op, I’ll help program teams prepare and validate data for an Airtable CRM rollout, test workflows and document reporting requirements.',
+      'I’m joining the institute-wide rollout of Airtable Enterprise, which brings CRM, program management and reporting onto one platform for a national research and innovation network.',
+    highlights: [
+      'I’ll map, clean and validate data from Excel, SharePoint, Microsoft Forms and stakeholder databases so it can move into one connected data model.',
+      'I’ll turn what staff need into technical requirements for the external developers, then test the interfaces, automations and workflows before launch.',
+      'I’ll build interim dashboards and automated reports, and write the data dictionaries and guides that keep the system running.',
+    ],
+    tags: ['Airtable', 'Data migration', 'Automation', 'Power Query', 'User testing'],
+  },
+  {
+    id: 'ups',
+    kind: 'work',
+    period: 'Sept 2026 – Present',
+    title: 'Software Developer & Store Associate',
+    org: 'The UPS Store',
+    location: 'Surrey, BC',
+    summary:
+      'I build the store’s in-house software and work its counter. I made BoxDesk, the live app it uses to manage rental mailboxes, by myself from start to finish.',
+    highlights: [
+      'BoxDesk handles rentals, renewals, cancellations, holder records, receipts and reports.',
+      'Owners, managers and associates each get their own access, enforced by the database. Changes are logged, and owners can undo a recent one.',
+      'I brought in holder records from the store’s older system and built a check that flags differences between the two.',
+      'I’m now working on more software for the store.',
+    ],
+    tags: ['JavaScript', 'Supabase', 'PostgreSQL', 'Python', 'Cloudflare Pages'],
+    link: { label: 'See BoxDesk', href: '#project-boxdesk' },
   },
   {
     id: 'stormhacks',
@@ -32,7 +56,7 @@ export const timeline: TimelineEntry[] = [
     org: 'HyperSpace',
     location: 'SFU Burnaby',
     summary:
-      'Our team of three built an interactive map of AI research. I worked on search ranking, cited answers and tools for tracing connections between topics.',
+      'Our team of three built an interactive map of AI topics. I built the map display and the backend for search, cited answers and tracing how topics connect.',
     link: { label: 'Devpost', href: 'https://devpost.com/software/hyperspace' },
   },
   {
@@ -43,7 +67,7 @@ export const timeline: TimelineEntry[] = [
     org: 'Skytec Supply Inc.',
     location: 'Surrey, BC',
     summary:
-      'On a two-person team, I co-built Skytec Stockroom and handled its App Store release. I worked directly with office and yard staff to decide what to build next.',
+      'I co-built Skytec Stockroom and handled its App Store release. I worked directly with office and yard staff to decide what to build next.',
     highlights: [
       'I used PostgreSQL access policies to keep client records private and limit yard staff to stock changes.',
       'I fixed duplicate order numbers by moving numbering into a locked database function and guarding against double taps.',
@@ -64,7 +88,7 @@ export const timeline: TimelineEntry[] = [
   {
     id: 'education',
     kind: 'education',
-    period: 'Sep 2024 – Dec 2027 (expected)',
+    period: 'Sept 2024 – May 2028 (expected)',
     title: 'BSc, Computing Science',
     org: 'Simon Fraser University',
     location: 'Burnaby, BC',

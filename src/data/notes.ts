@@ -21,15 +21,15 @@ export const decisions = [
 
 export const reflections = [
   {
-    title: 'Ask what “available” means.',
+    title: 'Ask what “available” means',
     text: 'At Skytec, a stock count could mean everything the company owned or just what the yard could dispatch. Mixing those up gave us the wrong number. Now I ask who will use a field and what decision they’ll make with it.',
   },
   {
-    title: 'Keep the question that broke the search.',
+    title: 'Keep the question that broke the search',
     text: 'A search result can look reasonable and still miss what someone meant. The most useful tests I wrote for HyperSpace were ordinary questions with a specific topic I expected to find.',
   },
   {
-    title: 'Leave a useful record for the next person.',
+    title: 'Leave a useful record for the next person',
     text: 'When I worked in campus IT, recording the room, symptoms and fix let us see which classrooms kept having the same problem. That’s what I want from a report. It should help someone decide where to look next.',
   },
 ]

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useTheme } from '../../hooks/useTheme'
 import { rest, sampleStroke, wakeFrame, type Sample } from './wake'
-import { createStars, horizonScene, RETURN_SECONDS, scene, type Star, type View } from './constellation'
+import { createStars, horizonScene, INTRO_SECONDS, RETURN_SECONDS, scene, type Star, type View } from './constellation'
 
 function glow(color: string, flare = false) {
   const sprite = document.createElement('canvas')
@@ -78,7 +78,7 @@ export function Orbit({ horizon = false }: { horizon?: boolean }) {
       const dt = previous ? Math.min(80, time - previous) / 1000 : .016
       previous = time
       seconds += dt
-      if (seconds > 5.6 || target > 70 || reduced.matches) intro = false
+      if (seconds > INTRO_SECONDS || target > 70 || reduced.matches) intro = false
       const scrollDelta = target - lastScroll
       if (scrollDelta) {
         returning = scrollDelta < 0
@@ -110,7 +110,9 @@ export function Orbit({ horizon = false }: { horizon?: boolean }) {
         const px = point.x + star.pushX, py = point.y + star.pushY
         if (point.alpha < .018 || px < -15 || py < -15 || px > width+15 || py > height+15) continue
         const r = star.size * 2.22 * (width < 600 ? .85 : 1)
-        ctx.globalAlpha = Math.min(1, point.alpha * (dark ? 1.04 : .61))
+        // The brightest stars twinkle slowly, each on its own clock. The footer band stays still.
+        const twinkle = horizon || star.bright < .35 ? 1 : .8 + .2 * Math.sin(seconds * (.6 + star.inertia) + star.phase)
+        ctx.globalAlpha = Math.min(1, point.alpha * twinkle * (dark ? 1.04 : .61))
         const sprite = sprites[star.tone]
         if (dark && star.bright > .7) {
           ctx.globalAlpha *= .15

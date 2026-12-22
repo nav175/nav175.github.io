@@ -1,0 +1,83 @@
+.mailbox-demo { --inset: clamp(14px,1.6vw,24px); overflow: hidden; container-type: inline-size; font-size: 13px; }
+.mailbox-demo button { transition: background .17s, border-color .17s, color .17s, opacity .17s; }
+.mailbox-demo button:disabled { cursor: default; opacity: .62; }
+.mailbox-demo figcaption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px 10px var(--inset);
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--mist);
+  border-bottom: 1px solid var(--line);
+}
+.mailbox-demo figcaption span { margin-left: auto; font-weight: 400; color: var(--fog); font-size: 12px; }
+.mailbox-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; }
+.mailbox-icon:hover { background: rgb(var(--overlay)/.08); }
+.mailbox-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px var(--inset) 0; }
+.mailbox-tools > div { display: flex; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: rgb(var(--overlay)/.03); }
+.mailbox-tools > div button { padding: 5px 12px; border-radius: 6px; }
+.mailbox-tools > div button:hover { color: var(--mist); }
+.mailbox-tools > div button[aria-pressed=true] { background: var(--graphite); color: var(--mist); box-shadow: 0 0 0 1px var(--line-strong); }
+.mailbox-report, .mailbox-detail button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding-inline: 13px;
+  flex-shrink: 0;
+  color: var(--mist);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  font-weight: 500;
+}
+:is(.mailbox-report, .mailbox-detail button):enabled:hover { background: rgb(var(--overlay)/.06); }
+.mailbox-report[aria-pressed=true] { background: var(--mist); color: var(--ink); }
+.mailbox-wall { display: grid; grid-template-columns: repeat(6,1fr); gap: 6px; padding: 14px var(--inset) 18px; }
+.mailbox-wall button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  height: 76px;
+  padding: 9px;
+  font: 12px var(--font-mono);
+  color: var(--fog);
+  border: 1px dashed var(--line-strong);
+  border-radius: 7px;
+}
+/* A rented box gets a solid door and a lit slot. */
+.mailbox-wall button[data-rented=true] {
+  color: var(--mist);
+  border-style: solid;
+  background: linear-gradient(170deg, rgb(var(--overlay)/.1), rgb(var(--overlay)/.03));
+}
+.mailbox-wall i { width: 100%; height: 5px; border-radius: 3px; background: var(--line-strong); }
+.mailbox-wall button[data-rented=true] i { background: var(--signal); }
+.mailbox-wall button:hover { border-color: rgb(var(--overlay)/.34); }
+.mailbox-wall button[aria-pressed=true] { border-color: var(--mist); box-shadow: 0 0 0 1px var(--mist); }
+.mailbox-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 78px;
+  padding: 14px var(--inset);
+  border-top: 1px solid var(--line);
+}
+.mailbox-detail > div { display: flex; gap: 6px; flex-shrink: 0; }
+.mailbox-detail .mailbox-undo { padding-inline: 10px; }
+.mailbox-detail strong { display: block; margin-bottom: 2px; font-size: 15px; font-weight: 550; color: var(--mist); letter-spacing: -.01em; }
+.mailbox-detail dl { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; }
+.mailbox-detail dt { font-size: 12px; }
+.mailbox-detail dd { font: 500 19px var(--font-mono); color: var(--mist); }
+.mailbox-detail small { font-size: 12px; font-weight: 400; color: var(--fog); }
+@container (width < 380px) {
+  .mailbox-wall { grid-template-columns: repeat(4,1fr); }
+  .mailbox-wall button { height: 58px; }
+  .mailbox-tools { gap: 6px; }
+  .mailbox-tools > div button { padding-inline: 8px; }
+  .mailbox-report span, .mailbox-detail span span { display: none; }
+}

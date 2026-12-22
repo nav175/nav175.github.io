@@ -1,4 +1,4 @@
-const resumeUrl = `${import.meta.env.BASE_URL}assets/pdf/Navjot-Resume.pdf`
+const resumeUrl = './assets/pdf/Navjot-Resume.pdf'
 
 export const profile = {
   name: 'Navjot Singh',
@@ -7,7 +7,7 @@ export const profile = {
   email: 'nsn8@sfu.ca',
   spokenLanguages: ['English', 'Punjabi', 'Hindi'],
   nextRole: {
-    title: 'Incoming Business Data Analyst',
+    title: 'Incoming Business Analyst',
     org: 'SFU i2I Research & Innovation Institute, Spring 2027',
   },
   links: {

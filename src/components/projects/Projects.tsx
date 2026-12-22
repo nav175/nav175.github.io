@@ -1,10 +1,11 @@
-import { dermascan, hyperspace, iot, mapreduce, stockroom } from '../../data/projects'
+import { boxdesk, dermascan, hyperspace, iot, mapreduce, moreProjects, stockroom } from '../../data/projects'
 import { ArrowUpRight } from 'lucide-react'
 import { SectionHeading } from '../ui/SectionHeading'
 import { ProjectCard } from './ProjectCard'
 import { DermaScanPreview } from './previews/DermaScanPreview'
 import { HyperbolicPreview } from './previews/HyperbolicPreview'
 import { IotPreview } from './previews/IotPreview'
+import { MailboxPreview } from './previews/MailboxPreview'
 import { MapReducePreview } from './previews/MapReducePreview'
 import { StockroomPreview } from './previews/StockroomPreview'
 
@@ -22,10 +23,22 @@ export function Projects() {
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           <ProjectCard project={hyperspace} layout="split" className="lg:col-span-3" preview={<HyperbolicPreview />} />
           <ProjectCard project={stockroom} layout="split" className="lg:col-span-3" preview={<StockroomPreview />} />
+          <ProjectCard project={boxdesk} layout="split" className="lg:col-span-3" preview={<MailboxPreview />} />
           <ProjectCard project={mapreduce} preview={<MapReducePreview />} />
           <ProjectCard project={dermascan} preview={<DermaScanPreview />} />
           <ProjectCard project={iot} preview={<IotPreview />} />
         </div>
+        <h3 className="mt-14 text-lg font-semibold tracking-tight text-mist">More projects</h3>
+        <ul className="more-projects">
+          {moreProjects.map(({ name, text, stack, year }) => (
+            <li key={name}>
+              <h4>{name}</h4>
+              <p>{text}</p>
+              <span>{stack}</span>
+              <time>{year}</time>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

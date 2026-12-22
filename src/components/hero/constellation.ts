@@ -68,7 +68,7 @@ export function createStars(width: number, horizon: boolean) {
       u, v: .36 + .64 * u * u + random() ** 2.4 * .7 + scatter() * (random() < .12 ? .42 : .075),
       ...particleMotion(random(), (random() - .5) * 2.1, random()),
       speed: 1.8 + random() * 5.2,
-      delay: .85 + random() * 1.68, inertia: random(),
+      delay: .2 + random() * .85, inertia: random(),
       px: NaN, py: NaN, travelX: 0, travelY: 0,
     }
   })
@@ -87,6 +87,9 @@ export type Flight = {
   scrollDelta: number
   fromEdges: boolean
 }
+
+// The opening: scattered stars gather into the ribbon soon enough to be seen before a scroll.
+export const INTRO_SECONDS = 3.3
 
 // Keep the spring response and the full-frame-rate window in sync.
 export const RETURN_SECONDS = 1.5
@@ -116,7 +119,7 @@ function fly(s: Star, x: number, y: number, view: View, motion: Flight, margin: 
     return
   }
 
-  const rate = intro ? 1.7 + s.inertia * 1.2 + smooth(3.9, 5.6, seconds) * 4 :
+  const rate = intro ? 2.5 + s.inertia * 1.7 + smooth(2.1, INTRO_SECONDS, seconds) * 4 :
     returning ? (8 + 9 * s.inertia) / RETURN_SECONDS : 13 + 14 * s.inertia
   const decay = Math.exp(-rate * dt)
   const dx = s.px - x, dy = s.py - y
@@ -147,9 +150,9 @@ export function scene(view: View, scroll: number, camera: number, still: boolean
   const rightSpan = compact ? span : Math.min(span, (width - center - 17) / .305)
   const coreY = bottom + .49 * gap - scroll
   const core = smooth(.25,.46,p) * (1 - smooth(.62,.82,p))
-  const ambient = flight?.intro ? 1 - smooth(2.5,5,seconds) : 0
+  const ambient = flight?.intro ? 1 - smooth(1.1,2.9,seconds) : 0
   const backdrop = .045 + ambient * (compact ? .175 : .095)
-  const visibility = (1 - smooth(end, end + height * .8, scroll)) * (flight?.intro ? .32 + .68 * smooth(0,.85,seconds) : 1)
+  const visibility = (1 - smooth(end, end + height * .8, scroll)) * (flight?.intro ? .32 + .68 * smooth(0,.6,seconds) : 1)
   // The work column is 68rem wide with 20px / 32px minimum side gutters.
   const margin = Math.max(width < 640 ? 16 : 26, (width - 1110) / 2)
 

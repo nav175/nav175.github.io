@@ -1,6 +1,6 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { m, useScroll, useSpring } from 'motion/react'
-import { ArrowUpRight, Briefcase, GraduationCap, Trophy } from 'lucide-react'
+import { ArrowUpRight, Briefcase, ChevronDown, GraduationCap, Trophy } from 'lucide-react'
 import { timeline } from '../../data/experience'
 import type { TimelineEntry, TimelineKind } from '../../data/experience'
 import { cn } from '../../lib/cn'
@@ -14,6 +14,7 @@ const kindIcon: Record<TimelineKind, typeof Briefcase> = {
 
 function TimelineItem({ entry }: { entry: TimelineEntry }) {
   const Icon = kindIcon[entry.kind]
+  const [open, setOpen] = useState(false) // phones only; wider screens always show the details
   return (
     <li id={entry.id} className="relative scroll-mt-10 pl-12 sm:pl-14">
       <span
@@ -36,7 +37,7 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
         <p className="mt-3 max-w-[62ch] leading-relaxed text-pretty text-fog">{entry.summary}</p>
 
         {entry.highlights ? (
-          <ul className="mt-4 max-w-[62ch] space-y-2.5">
+          <ul id={entry.id + '-details'} className={cn('mt-4 max-w-[62ch] space-y-2.5', !open && 'max-sm:hidden')}>
             {entry.highlights.map((highlight) => (
               <li
                 key={highlight}
@@ -48,21 +49,33 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
           </ul>
         ) : null}
 
-        {entry.tags ? <StackTags items={entry.tags} className="mt-5" /> : null}
+        {entry.tags ? <StackTags items={entry.tags} className={cn('mt-5', entry.highlights && !open && 'max-sm:hidden')} /> : null}
+
+        {entry.highlights ? (
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={entry.id + '-details'}
+            onClick={() => setOpen(!open)}
+            className="mt-3 flex items-center gap-1.5 py-1.5 text-[14px] text-mist sm:hidden"
+          >
+            {open ? 'Hide details' : 'Show details'}
+            <ChevronDown className={cn('size-4 text-fog transition-transform duration-200', open && 'rotate-180')} aria-hidden="true" />
+          </button>
+        ) : null}
 
         {entry.link ? (
           <a
             href={entry.link.href}
-            target="_blank"
-            rel="noreferrer"
-            className="group mt-4 inline-flex items-center gap-1.5 text-[13.5px] text-fog transition-colors duration-200 hover:text-mist"
+            {...(entry.link.href.startsWith('#') ? {} : { target: '_blank', rel: 'noreferrer' })}
+            className="group mt-3 inline-flex items-center gap-1.5 py-1 text-[13.5px] text-fog transition-colors duration-200 hover:text-mist"
           >
             {entry.link.label}
             <ArrowUpRight
               className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               aria-hidden="true"
             />
-            <span className="sr-only">(opens in a new tab)</span>
+            {!entry.link.href.startsWith('#') && <span className="sr-only">(opens in a new tab)</span>}
           </a>
         ) : null}
       </div>
@@ -83,7 +96,7 @@ export function Timeline() {
         style={{ scaleY: progress }}
         className="absolute top-2 bottom-2 left-[15px] w-px origin-top bg-linear-to-b from-mist/80 via-mist/50 to-mist/10"
       />
-      <ol ref={listRef} className="relative space-y-14">
+      <ol ref={listRef} className="relative space-y-11 sm:space-y-14">
         {timeline.map((entry) => (
           <TimelineItem key={entry.id} entry={entry} />
         ))}

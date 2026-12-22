@@ -163,7 +163,7 @@ function socialImage() {
 
   const pillTop = 190
   const pillHeight = 44
-  const status = text(sans, 'Incoming Business Data Analyst at SFU i2I', { size: 21, weight: 500, x: left + 44, y: pillTop + pillHeight / 2 + 7 })
+  const status = text(sans, 'Incoming Business Analyst at SFU i2I', { size: 21, weight: 500, x: left + 44, y: pillTop + pillHeight / 2 + 7 })
   const pillWidth = 44 + status.width + 22
 
   const name = text(sans, 'Navjot Singh', { size: 106, weight: 600, tracking: -0.056, x: left - 5, y: 354 })

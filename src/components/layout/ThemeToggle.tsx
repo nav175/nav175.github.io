@@ -14,43 +14,28 @@ const modes = [
 export function ThemeToggle() {
   const { preference: saved, resolved, setPreference } = useTheme()
   const preference = useHydrated() ? saved : 'system'
-  const [expanded, setExpanded] = useState(false)
+  const [open, setOpen] = useState(false)
   const group = useRef<HTMLDivElement>(null)
-  const timer = useRef<number | undefined>(undefined)
-
-  function open() {
-    clearTimeout(timer.current)
-    setExpanded(true)
-  }
-
-  function close() {
-    clearTimeout(timer.current)
-    setExpanded(false)
-  }
+  const current = modes.find(mode => mode.key === preference)!
 
   useEffect(() => {
     const outside = (event: PointerEvent) => {
-      if (!group.current?.contains(event.target as Node)) close()
+      if (!group.current?.contains(event.target as Node)) setOpen(false)
     }
     const escape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') close()
+      if (event.key === 'Escape') setOpen(false)
     }
     document.addEventListener('pointerdown', outside)
     document.addEventListener('keydown', escape)
     return () => {
-      clearTimeout(timer.current)
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('keydown', escape)
     }
   }, [])
 
   function choose(mode: ThemePreference, button: HTMLButtonElement) {
-    if (!expanded) {
-      open()
-      return
-    }
     const rect = button.getBoundingClientRect()
-    close()
+    setOpen(false)
     if (resolved === resolveTheme(mode) || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setPreference(mode)
       return
@@ -61,29 +46,16 @@ export function ThemeToggle() {
     document.startViewTransition(() => flushSync(() => setPreference(mode)))
   }
 
+  // Phones fold the three choices behind one button. Wider screens always show them.
   return (
-    <div className="theme-stack" role="group" aria-label="Color theme" ref={group} data-open={expanded}
-      onPointerEnter={event => { if (event.pointerType === 'mouse') open() }}
-      onPointerLeave={event => {
-        if (event.pointerType === 'mouse' && !group.current?.matches(':has(:focus-visible)')) {
-          timer.current = window.setTimeout(close, 140)
-        }
-      }}
-      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close() }}>
+    <div className="theme-stack" role="group" aria-label="Color theme" ref={group} data-open={open}>
+      <button type="button" className="theme-trigger" aria-expanded={open} aria-label="Change color theme" onClick={() => setOpen(!open)}>
+        <current.Icon size={16} strokeWidth={1.7} aria-hidden />
+      </button>
       <div className="theme-options">
-        {modes.map(({key, label, Icon}) => (
+        {modes.map(({ key, label, Icon }) => (
           <button type="button" key={key} data-mode={key} aria-label={label + ' theme'}
-            aria-pressed={key === preference} tabIndex={expanded || key === preference ? 0 : -1}
-            onFocus={e => { if (e.currentTarget.matches(':focus-visible')) open() }}
-            onKeyDown={event => {
-              if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
-              event.preventDefault()
-              open()
-              const items = group.current!.querySelectorAll('button')
-              const offset = event.key === 'ArrowLeft' ? -1 : 1
-              items[(modes.findIndex(mode => mode.key === key) + offset + modes.length) % modes.length].focus()
-            }}
-            onClick={event => choose(key, event.currentTarget)}>
+            aria-pressed={key === preference} onClick={event => choose(key, event.currentTarget)}>
             <Icon size={15} strokeWidth={1.7} aria-hidden />
             <span>{label}</span>
           </button>

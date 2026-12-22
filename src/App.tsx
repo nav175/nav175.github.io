@@ -5,7 +5,7 @@ import { Experience } from './components/experience/Experience'
 import { Hero } from './components/hero/Hero'
 import { Footer } from './components/layout/Footer'
 import { Nav } from './components/layout/Nav'
-import { Decisions, Reflections } from './components/projects/Notes'
+import { Decisions } from './components/projects/Notes'
 import { Projects } from './components/projects/Projects'
 import { Skills } from './components/skills/Skills'
 import { ThemeProvider } from './components/layout/ThemeProvider'
@@ -63,10 +63,9 @@ export default function App() {
               <div hidden={recruiter}>
                 <Hero />
                 <Projects />
-                <Decisions />
                 <Experience />
+                <Decisions />
                 <Skills />
-                <Reflections />
               </div>
             </main>
             {!recruiter && <Footer />}

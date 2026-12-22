@@ -71,6 +71,11 @@
 .resume article + article { margin-top: 25px; }
 .resume-entry { align-items: baseline; }
 .resume h3 { font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+.resume h3 em { font-style: normal; color: var(--fog); }
+.resume h3 em::before, .resume h3 a::before { content: '|'; margin-inline: .45em; font-weight: 400; color: var(--smoke); display: inline-block; }
+.resume h3 a { font-weight: 400; font-size: 15px; letter-spacing: normal; }
+.resume h3 a:hover { color: var(--signal); }
+.resume strong { font-weight: 600; color: var(--mist); }
 .resume h3 span { display: block; font-weight: 400; font-size: 15px; letter-spacing: normal; color: var(--fog); }
 .resume small { flex-shrink: 0; font: 12px var(--font-mono); color: var(--fog); }
 .resume ul { list-style: disc; padding-left: 1.15em; margin-top: 8px; }
@@ -80,6 +85,8 @@
 .resume dl div { display: grid; grid-template-columns: 140px 1fr; }
 .resume dt { font-weight: 550; }
 @media (max-width: 640px) {
+  .resume h3 a { display: block; width: fit-content; }
+  .resume h3 a::before { content: none; }
   .resume { padding: 100px 20px 60px; }
   .resume > header, .resume-entry { align-items: start; flex-direction: column; }
   .resume-entry { gap: 5px; }
@@ -103,6 +110,7 @@
   .resume h3 span { display: inline; font-size: 9pt; }
   .resume h3 span::before { content: " / "; }
   .resume small { font: 8pt Arial, sans-serif; }
+  .resume article { break-inside: avoid; }
   .resume article + article { margin-top: 6pt; }
   .resume ul { margin-top: 2pt; }
   .resume dl div { display: grid; grid-template-columns: 80pt 1fr; }
