@@ -16,9 +16,6 @@ export function Projects() {
         <div className="flex items-center gap-6">
           <SectionHeading id="projects-title" title="Selected work" />
           <div className="h-px grow bg-linear-to-r from-line-strong to-transparent" />
-          <a href="https://github.com/nav175" target="_blank" rel="noreferrer" className="hidden items-center gap-2 text-sm text-fog hover:text-signal sm:inline-flex">
-            More on GitHub <ArrowUpRight size={16}/>
-          </a>
         </div>
         <div className="mt-8 grid gap-4 lg:grid-cols-3">
           <ProjectCard project={hyperspace} layout="split" className="lg:col-span-3" preview={<HyperbolicPreview />} />
