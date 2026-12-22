@@ -1,5 +1,5 @@
 /**
- * Typesets public/assets/pdf/Navjot-Resume.pdf from src/data/resume.ts.
+ * Typesets the one-page public/assets/pdf/Navjot-Resume.pdf from the `short` points in src/data/resume.ts.
  * Needs tectonic (`brew install tectonic`). Run with `npm run resume`.
  * The phone number is left off on purpose: this PDF is public.
  */
@@ -21,10 +21,10 @@ const list = items => `\\resumeSubHeadingListStart
 ${items.join('\n\n')}
 \\resumeSubHeadingListEnd`
 
-const job = ({ title, period, org, location, points: items }) =>
+const job = ({ title, period, org, location, short: items }) =>
   `\\resumeSubheading{${escape(title)}}{${escape(period)}}{${escape(org)}}{${escape(location)}}\n${points(items)}`
 
-const project = ({ title, period, org, link: url, points: items }) => {
+const project = ({ title, period, org, link: url, short: items }) => {
   const names = title.split(' | ').map(part => `\\textbf{${escape(part)}}`)
   if (url) names.push(link(url.label, url.href))
   return `\\resumeProjectHeading{${names.join(' $|$ ')}}{${escape(period)}}{${escape(org)}}\n${points(items)}`
@@ -45,7 +45,7 @@ const body = `\\begin{center}
 \\end{center}
 
 \\section{Education}
-${list([`\\resumeSubheading{${escape(education.title)}}{${education.location}}{${escape(education.org)}}{${education.period}}\n${points(education.points)}`])}
+${list([`\\resumeSubheading{${escape(education.title)}}{${education.location}}{${escape(education.org)}}{${education.period}}\n${points(education.short)}`])}
 
 \\section{Technical Skills}
 \\begin{itemize}[leftmargin=0.15in, label={}]
@@ -55,10 +55,10 @@ ${resumeSkills.map(([name, items]) => `    \\textbf{${escape(name)}:} ${escape(i
 \\end{itemize}
 
 \\section{Experience}
-${list(resumeExperience.map(job))}
+${list(resumeExperience.filter(item => item.short).map(job))}
 
 \\section{Projects}
-${list(resumeProjects.map(project))}`
+${list(resumeProjects.filter(item => item.short).map(project))}`
 
 const template = await readFile(new URL('./resume-template.tex', import.meta.url), 'utf8')
 const dir = await mkdtemp(join(tmpdir(), 'resume-'))

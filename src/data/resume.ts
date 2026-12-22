@@ -1,6 +1,7 @@
 /**
- * The one source for the resume. Recruiter mode renders it, and `npm run resume`
- * typesets the PDF from it, so the two always match. Wrap key words in **bold**.
+ * The one source for the resume. Recruiter mode shows everything here. `npm run resume`
+ * typesets the one-page PDF from the `short` points, and leaves out entries without them.
+ * Wrap key words in **bold**.
  */
 export interface ResumeEntry {
   title: string
@@ -9,6 +10,8 @@ export interface ResumeEntry {
   location?: string
   link?: { label: string; href: string }
   points: string[]
+  /** What the one-page PDF says instead. */
+  short?: string[]
 }
 
 export const education: ResumeEntry = {
@@ -18,6 +21,9 @@ export const education: ResumeEntry = {
   period: 'Expected May 2028',
   points: [
     '**Dean’s Honour Roll** (Spring 2026). Relevant coursework: Data Structures and Programming (A+), Systems Programming, Computer Systems, Software Engineering, Data Communications and Networking, Artificial Intelligence, Database Systems and Machine Learning',
+  ],
+  short: [
+    '**Dean’s Honour Roll** (Spring 2026). Coursework: Data Structures (A+), Systems Programming, Software Engineering, Networking, Artificial Intelligence, Databases, Machine Learning',
   ],
 }
 
@@ -39,6 +45,10 @@ export const resumeExperience: ResumeEntry[] = [
       'Will map, clean and validate data from Excel, SharePoint, Microsoft Forms and stakeholder databases for **migration into a connected data model**.',
       'Will turn staff needs into **technical requirements** for external developers, test interfaces, automations and workflows before launch, and build interim dashboards.',
     ],
+    short: [
+      'Joining an **organization-wide Airtable Enterprise rollout** for a national research and innovation network.',
+      'Will map and validate data for **migration into a connected data model**, write **technical requirements** for external developers, and test automations and workflows before launch.',
+    ],
   },
   {
     title: 'Software Developer & Store Associate',
@@ -49,6 +59,11 @@ export const resumeExperience: ResumeEntry[] = [
       'Built **BoxDesk**, the store’s live mailbox rental app, **by myself from start to finish** with JavaScript, Supabase and Cloudflare Pages. It covers rentals, renewals, cancellations, holder records, receipts and reports.',
       'Enforced **owner, manager and associate permissions** in PostgreSQL, saved each rental and its payment record in one transaction, and added an audit log with undo.',
       'Imported holder records from the store’s older system, and built a check that **compares the two**.',
+      'Now building **more software for the store** while working its counter.',
+    ],
+    short: [
+      'Built **BoxDesk**, the store’s live mailbox rental app, **by myself from start to finish** with JavaScript, Supabase and Cloudflare Pages. It covers rentals, renewals, cancellations, holder records, receipts and reports.',
+      'Enforced **owner, manager and associate permissions** in PostgreSQL, with an audit log and undo.',
       'Now building **more software for the store** while working its counter.',
     ],
   },
@@ -65,6 +80,13 @@ export const resumeExperience: ResumeEntry[] = [
       'Ended duplicate order numbers with **one locked database function** and a double-tap guard, and showed staff the exact error for any item that failed to sync.',
       'Set up **GitHub Actions** to run Jest unit tests on core logic, such as stock calculations, on every push.',
     ],
+    short: [
+      'Co-built and shipped **Skytec Stockroom**, a live rental and dispatch app on **iOS, Android and web** from one React Native and TypeScript codebase, and handled its App Store release.',
+      'Built the **two-way QuickBooks inventory sync end to end**: OAuth 2.0, HMAC-verified webhooks, retries with exponential backoff and a read-back after every write.',
+      'Traced updates that said “success” but changed nothing to a **US-only API**, then shipped and verified a fix.',
+      'Designed most of the **PostgreSQL** database (32+ migrations), with row-level security for each user role.',
+      'Set up **GitHub Actions** to run Jest unit tests on core logic, such as stock calculations, on every push.',
+    ],
   },
   {
     title: 'Technology Specialist (Contract)',
@@ -75,6 +97,10 @@ export const resumeExperience: ResumeEntry[] = [
       'Supported 30+ staff, instructors and students, and **traced recurring classroom network failures to an inactive wall port** by finding the pattern across tickets.',
       'Standardized **Excel reports** with pivot tables and charts for ticket volume, resolution time and repeat issues.',
       'Used **Bash and PowerShell** scripts to inventory lab computers and roll out software and settings.',
+    ],
+    short: [
+      'Supported 30+ users, and **traced repeat classroom network failures** to an inactive wall port.',
+      'Standardized **Excel reports** with pivot tables and charts for ticket volume, resolution time and repeat issues.',
     ],
   },
 ]
@@ -90,6 +116,10 @@ export const resumeProjects: ResumeEntry[] = [
       'Combined **vector search with BM25 keyword ranking** in TiDB, and wrote automated tests for the ranking.',
       'Built **cited Q&A (RAG)** that answers only from the map’s own data, and a model fallback chain that kept AI features working when a model was retired mid-event.',
       'Added Gemini features that **grow new branches** on the map and explain how any two topics connect.',
+    ],
+    short: [
+      'Built the **interactive map** of 5,635 AI topics and the API routes behind it, on a team of three.',
+      'Combined **vector and keyword search** in TiDB, and built **Q&A with cited sources (RAG)**.',
     ],
   },
   {
@@ -151,6 +181,9 @@ export const resumeProjects: ResumeEntry[] = [
       'Wrote a **C library** that maps, sorts, groups and reduces by key in parallel, with a mutex protecting shared results.',
       'Passed **all 25 course tests**, including data-race and memory-leak checks.',
     ],
+    short: [
+      'Wrote a **C library** that processes data in parallel. Passed **all 25 course tests**, including data-race checks.',
+    ],
   },
   {
     title: 'DermaScan AI | Image Classifier',
@@ -159,6 +192,9 @@ export const resumeProjects: ResumeEntry[] = [
     points: [
       'Fine-tuned a **PyTorch** skin-lesion classifier on 7,500 images, expanded to 30,000, over 35 epochs on AWS, and served it through a **Flask REST API**.',
       'Set timeouts from measured run times so overnight training never hung, and packaged the pipeline in **Docker**.',
+    ],
+    short: [
+      'Fine-tuned a **PyTorch** skin-lesion classifier on 7,500 images, expanded to 30,000, over 35 epochs on AWS, and served it through a **Flask REST API**.',
     ],
   },
   {

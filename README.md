@@ -21,7 +21,7 @@ The production build prerenders the page and structured data into `dist/index.ht
 
 ## Edit content
 
-- The resume lives in `src/data/resume.ts`. Recruiter mode reads it directly; run `npm run resume` after editing to update the PDF. The layout is `scripts/resume-template.tex`.
+- The resume lives in `src/data/resume.ts`. Recruiter mode shows all of it. The one-page PDF uses only the `short` points; run `npm run resume` after editing them. The layout is `scripts/resume-template.tex`.
 - Jobs and education are in `src/data/experience.ts`, and skills in `src/data/skills.ts`.
 - Project descriptions and metrics live in `src/data/projects.ts`. The interactive portfolio tree uses those entries and the short notes in `src/data/profileTopics.ts`.
 - Edit the decisions and reflections in `src/data/notes.ts`. The HyperSpace playground pairs the tree in `src/data/hyperspaceTopics.ts` with explanations in `src/data/topicNotes.ts`.

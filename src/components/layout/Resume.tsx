@@ -7,6 +7,33 @@ import './resume.css'
 const emphasize = (text: string) =>
   text.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))
 
+/** Print the same one-page PDF people download. */
+function printPdf() {
+  // Phones and Safari can't reliably print a PDF from inside a page, so open it there instead.
+  const agent = navigator.userAgent
+  const safari = agent.includes('Safari') && !/Chrome|Chromium|Edg/.test(agent)
+  if (safari || !navigator.pdfViewerEnabled || matchMedia('(pointer: coarse)').matches) {
+    window.open(profile.links.resume, '_blank')
+    return
+  }
+  document.getElementById('resume-print')?.remove()
+  const frame = document.createElement('iframe')
+  frame.id = 'resume-print'
+  frame.title = 'Resume to print'
+  frame.setAttribute('aria-hidden', 'true')
+  frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'
+  frame.onload = () => {
+    try {
+      frame.contentWindow!.focus()
+      frame.contentWindow!.print()
+    } catch {
+      window.open(profile.links.resume, '_blank')
+    }
+  }
+  frame.src = profile.links.resume
+  document.body.append(frame)
+}
+
 function Entry({ title, org, location, period, link, points }: ResumeEntry) {
   const [name, ...labels] = title.split(' | ')
   return (
@@ -34,8 +61,8 @@ export function Resume() {
           <p>Software Developer &amp; Data Analyst</p>
         </div>
         <div className="resume-actions">
-          <button type="button" aria-label="Print resume" title="Print resume" onClick={() => window.print()}><Printer size={16}/></button>
-          <a href={profile.links.resume} download="Navjot-Singh-Resume.pdf"><Download size={15}/> Download PDF</a>
+          <button type="button" aria-label="Print the one-page resume" title="Print the one-page resume" onClick={printPdf}><Printer size={16}/></button>
+          <a href={profile.links.resume} download="Navjot-Singh-Resume.pdf"><Download size={15}/> One-page PDF</a>
         </div>
       </header>
       <address>
