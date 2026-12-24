@@ -3,7 +3,6 @@ import { profile } from '../../data/profile'
 import { gitHubMark, linkedInMark } from '../../lib/brands'
 import { BrandIcon } from '../ui/BrandIcon'
 import { ButtonLink } from '../ui/ButtonLink'
-import { StatusIndicator } from './StatusIndicator'
 import { Orbit } from './Orbit'
 import { Terminal } from './terminal/Terminal'
 
@@ -13,7 +12,6 @@ export function Hero() {
       <Orbit />
       <div className="hero-layout mx-auto grid max-w-6xl items-center px-5 sm:px-8">
         <div className="relative z-10">
-          <StatusIndicator />
           <h1 id="hero-title" className="hero-headline mt-6 font-semibold text-mist">
             <span className="sr-only">Navjot Singh. </span>Software and data,<br />from schema to screen.
           </h1>
