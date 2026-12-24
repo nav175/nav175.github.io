@@ -7,7 +7,7 @@ import { skillGroups } from './data/skills'
 const url = 'https://nav175.github.io/'
 const person = { '@id': url + '#navjot' }
 const site = { '@id': url + '#website' }
-const today = new Date().toISOString().slice(0, 10)
+const today = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z')
 const projects = featuredProjects.map(project => {
   const repository = project.links.find(link => link.kind === 'code')
   const demo = project.links.find(link => link.kind === 'demo')
